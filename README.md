@@ -2,6 +2,14 @@
 
 Next.js portfolio with a sky-blue light/dark theme and a floating AI assistant.
 
+Runs on Next.js 16.5 and React 19.3 (Node.js 20.9 or newer). Native section-link
+scrolling and a shared IntersectionObserver drive one-time opacity/transform
+reveals. CSS technology strips pause offscreen, in hidden tabs, on hover/focus,
+and through their pause controls; reduced motion shows wrapping static lists.
+A skippable 1.35-second EH introduction runs once per session, bypasses deep
+links and reduced motion, and falls back to visible content without JavaScript.
+No scroll interception or continuously running JavaScript animation loop is used.
+
 ## Local development
 
 ```sh
@@ -15,7 +23,7 @@ On Windows PowerShell, use `Copy-Item .env.example .env.local`; use `npm.cmd` if
 
 ## Content
 
-Edit `lib/content.ts` to update the public profile, education, skills, projects, and experience. `lib/chat-knowledge.ts` derives the assistant's records from that same data. No live LinkedIn scraping or automatic sync is performed. Current entries come from the existing portfolio; a LinkedIn profile export or pasted details are needed to add missing qualifications, dates, projects, and achievements accurately.
+Edit `lib/content.ts` for profile, education, skills, and experience; edit `lib/projects.ts` for the project collection, links, and detailed case studies. Exact ISO start dates and a null end date support ongoing roles. All project pages are generated at build time under `/projects/[slug]`; `/projects` is a complete index that also works without JavaScript. The home gallery filters categories and progressively displays six projects at a time. `lib/chat-knowledge.ts` derives the assistant's records from that same data. No live LinkedIn scraping or automatic sync is performed. Current entries come from the existing portfolio; a LinkedIn profile export or pasted details are needed to add missing qualifications, dates, projects, and achievements accurately.
 
 ## Assistant
 

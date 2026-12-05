@@ -1,123 +1,71 @@
 'use client';
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import { Dialog } from 'radix-ui';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { profile } from '@/lib/content';
-import { Button } from '@/components/ui/button';
 
-const IntroContext = createContext(true);
-const MINIMUM_INTRO_MS = 1800;
-const MAXIMUM_LOAD_MS = 12000;
+// Runs in the initial HTML before the overlay paints; no network or resource waits.
+const bootstrap = `(()=>{try{const d=document.documentElement;const skip=location.hash||matchMedia('(prefers-reduced-motion: reduce)').matches||sessionStorage.getItem('eh-intro-seen');d.dataset.intro=skip?'skip':'running';d.dataset.introStarted=String(Date.now());sessionStorage.setItem('eh-intro-seen','1')}catch{document.documentElement.dataset.intro='skip'}})()`;
 
-export function usePortfolioReady() {
-  return useContext(IntroContext);
-}
-
-export function PortfolioIntro({ children }: { children: ReactNode }) {
-  // Render the splash in the initial HTML, including on reloads and anchor links.
-  const [open, setOpen] = useState(true);
+export function PortfolioIntro() {
+  const screen = useRef<HTMLDivElement>(null);
   const skip = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-
-    let cancelled = false;
-    const controller = new AbortController();
-    const pageLoaded = new Promise<void>((resolve) => {
-      if (document.readyState === 'complete') resolve();
-      else window.addEventListener('load', () => resolve(), { once: true, signal: controller.signal });
-    });
-    let minimumTimer: number;
-    const minimumDisplay = new Promise<void>((resolve) => {
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      minimumTimer = window.setTimeout(resolve, reducedMotion ? 250 : MINIMUM_INTRO_MS);
-    });
-
-    const reveal = () => { if (!cancelled) setOpen(false); };
-
-    // A failed or stalled asset must never leave the visitor behind the loader.
-    const fallbackTimer = window.setTimeout(reveal, MAXIMUM_LOAD_MS);
-    void Promise.all([pageLoaded, document.fonts.ready, minimumDisplay]).then(async () => {
-      if (cancelled) return;
-      // Decode eager images and images in the initial viewport. Offscreen lazy
-      // images keep loading on demand, so they cannot hold up the entry screen.
-      const images = Array.from(document.images).filter((image) => {
-        const bounds = image.getBoundingClientRect();
-        return image.loading !== 'lazy' || (bounds.bottom > 0 && bounds.top < window.innerHeight);
-      });
-      await Promise.all(images.map((image) => image.decode().catch(() => undefined)));
-      reveal();
-    }).catch(reveal);
-
-    return () => {
-      cancelled = true;
-      controller.abort();
-      window.clearTimeout(minimumTimer);
-      window.clearTimeout(fallbackTimer);
+    const html = document.documentElement;
+    const content = document.getElementById('portfolio-content');
+    if (html.dataset.intro !== 'running' || !content) return;
+    const remaining = Math.max(0, 1350 - (Date.now() - Number(html.dataset.introStarted)));
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const dismiss = () => {
+      const hadFocus = screen.current?.contains(document.activeElement);
+      html.dataset.intro = 'done';
+      content.inert = false;
+      if (hadFocus) document.getElementById('hero-heading')?.focus({ preventScroll: true });
     };
-  }, [open]);
+    if (!remaining || preference.matches) { dismiss(); return; }
+    content.inert = true;
+    skip.current?.focus({ preventScroll: true });
+    const timer = window.setTimeout(dismiss, remaining);
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') dismiss(); };
+    const onPreference = () => { if (preference.matches) dismiss(); };
+    document.addEventListener('keydown', onKey);
+    preference.addEventListener('change', onPreference);
+    skip.current?.addEventListener('click', dismiss);
+    const button = skip.current;
+    return () => {
+      window.clearTimeout(timer);
+      content.inert = false;
+      button?.removeEventListener('click', dismiss);
+      document.removeEventListener('keydown', onKey);
+      preference.removeEventListener('change', onPreference);
+    };
+  }, []);
 
   return (
-    <IntroContext.Provider value={!open}>
-      <noscript>
-        <style>{`
-          .intro-screen, .intro-overlay { display: none !important; }
-          [data-intro-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
-        `}</style>
-      </noscript>
-      <Dialog.Root open={open} onOpenChange={setOpen}>
-        {/* Keep this inline: portals do not include their contents in server HTML. */}
-          <Dialog.Overlay className="intro-overlay fixed inset-0 z-[190] bg-background" />
-          <Dialog.Content
-            className="intro-screen fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden bg-background px-6 text-foreground outline-none"
-            data-lenis-prevent
-            onOpenAutoFocus={(event) => { event.preventDefault(); skip.current?.focus({ preventScroll: true }); }}
-            onCloseAutoFocus={(event) => {
-              event.preventDefault();
-              document.getElementById('hero-heading')?.focus({ preventScroll: true });
-            }}
-          >
-            <div aria-hidden className="intro-glow pointer-events-none absolute size-[min(80vw,36rem)] rounded-full bg-primary/10 blur-[90px]" />
-            <div aria-hidden className="pointer-events-none absolute inset-x-8 top-8 flex items-center justify-between font-mono text-[10px] tracking-[0.25em] text-muted-foreground sm:inset-x-12 sm:top-12">
-              <span>EYOB HAILU <span className="text-brand">/</span> PORTFOLIO</span>
-              <span className="hidden sm:block">DESIGN · CODE · BUILD</span>
-            </div>
-            <div className="intro-emblem relative flex shrink-0 items-center justify-center">
-              <svg aria-hidden viewBox="0 0 320 320" className="intro-orbits absolute inset-0 size-full overflow-visible text-primary" fill="none">
-                <circle className="intro-orbit" pathLength="1" cx="160" cy="160" r="137" stroke="currentColor" strokeWidth="0.8" opacity="0.35" />
-                <ellipse className="intro-orbit" pathLength="1" cx="160" cy="160" rx="153" ry="62" transform="rotate(-35 160 160)" stroke="currentColor" strokeWidth="1.2" opacity="0.75" />
-                <ellipse className="intro-orbit" pathLength="1" cx="160" cy="160" rx="64" ry="137" transform="rotate(-35 160 160)" stroke="currentColor" strokeWidth="0.7" opacity="0.25" />
-                <circle cx="272" cy="78" r="4" fill="currentColor" />
-              </svg>
-              <div aria-hidden className="intro-monogram relative font-mono font-semibold tracking-tighter">
-                EH<span className="text-brand">_</span>
-              </div>
-            </div>
-            <Dialog.Title asChild>
-              <h2 className="relative mt-7 text-3xl font-semibold tracking-tight sm:text-4xl">
-                {profile.name}
-              </h2>
-            </Dialog.Title>
-            <Dialog.Description asChild>
-              <p className="relative mt-3 font-mono text-[11px] tracking-[0.25em] text-muted-foreground uppercase sm:text-xs">
-                {profile.role}
-              </p>
-            </Dialog.Description>
-            <div aria-hidden className="relative mt-8 h-px w-32 overflow-hidden bg-primary/15">
-              <div className="intro-loading-bar absolute inset-0 bg-primary/80" />
-            </div>
-            <p role="status" className="relative mt-4 font-mono text-[10px] tracking-[0.2em] text-muted-foreground uppercase">
-              Loading portfolio
-            </p>
-            <Dialog.Close asChild>
-              <Button ref={skip} variant="ghost" className="absolute right-6 bottom-8 h-10 gap-2 rounded-full px-4 sm:right-12 sm:bottom-12">
-                Enter portfolio <ArrowUpRight aria-hidden className="size-3.5" />
-              </Button>
-            </Dialog.Close>
-          </Dialog.Content>
-      </Dialog.Root>
-      {children}
-    </IntroContext.Provider>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
+      <noscript><style>{`.portfolio-splash{display:none!important}`}</style></noscript>
+      <div ref={screen} className="portfolio-splash" role="dialog" aria-modal="true" aria-labelledby="intro-name" aria-describedby="intro-role">
+        <div aria-hidden className="splash-grid" />
+        <div className="absolute inset-x-6 top-7 flex items-center justify-between gap-4 font-mono text-[10px] tracking-[0.2em] text-muted-foreground sm:inset-x-12 sm:top-10"><span>EH<span className="text-primary"> / </span>PORTFOLIO</span><span className="hidden sm:block">THOUGHTFULLY ENGINEERED</span></div>
+        <div className="relative flex flex-col items-center px-6 text-center">
+          <div aria-hidden className="splash-emblem relative flex items-center justify-center">
+            <svg viewBox="0 0 320 320" className="absolute inset-0 size-full text-primary" fill="none">
+              <circle className="splash-line" pathLength="1" cx="160" cy="160" r="132" stroke="currentColor" strokeWidth="0.7" opacity="0.35" />
+              <path className="splash-line splash-line-offset" pathLength="1" d="M45 211 160 28 275 211 160 292Z" stroke="currentColor" strokeWidth="0.8" opacity="0.55" />
+              <ellipse className="splash-line" pathLength="1" cx="160" cy="160" rx="150" ry="56" transform="rotate(-30 160 160)" stroke="currentColor" opacity="0.7" />
+              <circle className="splash-dot" cx="290" cy="86" r="4" fill="currentColor" />
+            </svg>
+            <span className="splash-monogram font-semibold tracking-[-0.09em]">EH<span className="text-primary">.</span></span>
+          </div>
+          <h2 id="intro-name" className="splash-name mt-5 text-3xl font-semibold tracking-tight sm:text-4xl">{profile.name}</h2>
+          <p id="intro-role" className="splash-role mt-3 font-mono text-[10px] tracking-[0.18em] text-muted-foreground uppercase sm:text-xs">{profile.role}</p>
+          <div aria-hidden className="mt-8 h-px w-36 overflow-hidden bg-primary/15"><div className="splash-progress h-full origin-left bg-primary" /></div>
+        </div>
+        <p aria-hidden className="absolute bottom-10 left-6 hidden font-mono text-[10px] tracking-[0.16em] text-muted-foreground sm:left-12 sm:block">DESIGN <span className="px-2 text-primary">/</span> BUILD <span className="px-2 text-primary">/</span> EXPLORE</p>
+        <button ref={skip} type="button" className="absolute right-6 bottom-8 inline-flex items-center gap-2 rounded-full border border-border/60 bg-control/40 px-4 py-3 text-xs text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring sm:right-12">Skip intro <ArrowUpRight aria-hidden className="size-3.5" /></button>
+      </div>
+    </>
   );
 }

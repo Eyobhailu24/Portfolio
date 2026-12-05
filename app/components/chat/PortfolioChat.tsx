@@ -202,7 +202,6 @@ export function PortfolioChat() {
             aria-label="Conversation"
             aria-live="polite"
             aria-relevant="additions text"
-            data-lenis-prevent
             className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain p-4"
           >
             <div className="rounded-xl rounded-tl-sm bg-surface p-3.5 text-sm leading-relaxed">

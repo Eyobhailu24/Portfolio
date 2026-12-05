@@ -23,6 +23,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <Reveal
+      from="left"
       className={cn(
         'mx-auto mb-14 max-w-2xl',
         align === 'center' ? 'text-center' : 'max-w-none text-left',

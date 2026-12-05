@@ -170,7 +170,7 @@ export function Contact() {
                 <Button type="submit" disabled={submitting} className="mt-1">
                   {submitting ? (
                     <>
-                      Sending <Loader2 className="size-4 animate-spin" />
+                      Sending <Loader2 className="size-4 motion-safe:animate-spin" />
                     </>
                   ) : (
                     <>

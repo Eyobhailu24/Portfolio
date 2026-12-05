@@ -11,13 +11,18 @@ export const knowledge = [
     text: `${item.degree ? `${item.degree}, ` : ''}${item.institution}. Status: ${item.status}. ${item.period ? `Study period: ${item.period}.` : 'Enrollment and graduation dates are not recorded.'} ${item.degree ? '' : 'The degree or program is not recorded. '}Grades and certifications are not recorded.`,
   })),
   ...experience.map((item) => ({
-    title: `${item.role} at ${item.company}`, href: '#experience', keywords: 'work worked job career company employer employment experience role internship intern dates timeline when location',
-    text: `${item.role} at ${item.company}. ${item.kind}. ${formatExperienceDate(item.startDate)} to ${formatExperienceDate(item.endDate)}. Location: ${item.location}. ${item.highlights.join(' ')} Technologies: ${item.stack.join(', ')}. This role ended in ${formatExperienceDate(item.endDate)}; current employment elsewhere is not recorded.`,
+    title: `${item.role} at ${item.company}`, href: '#experience', keywords: `work worked job career company employer employment experience role internship intern dates timeline when location ${item.endDate ? '' : 'current present graduate assistantship research Lincoln'}`,
+    text: `${item.role} at ${item.company}. ${item.kind}. ${formatExperienceDate(item.startDate)} to ${formatExperienceDate(item.endDate)}. Location: ${item.location}. ${item.highlights.join(' ')} Technologies: ${item.stack.join(', ')}. ${item.endDate ? `This role ended in ${formatExperienceDate(item.endDate)}.` : 'This is an ongoing role.'}`,
   })),
   ...projects.map((item) => ({
-    title: item.title, href: '#projects', keywords: 'project portfolio build built app application demo development',
-    text: `${item.title}: ${item.description} Technologies: ${item.stack.join(', ')}. Demo: ${item.link}`,
+    title: item.title, href: '#projects', keywords: `project portfolio build built app application demo development ${item.title} ${item.category}`,
+    text: `${item.title}: ${item.description} ${item.overview} Workflow: ${item.workflow.join(' ')} Technologies: ${item.stack.join(', ')}. ${item.note} ${item.liveUrl ? `Live site: ${item.liveUrl}.` : ''} ${item.repoUrl ? `Repository: ${item.repoUrl}.` : ''} ${item.packageUrl ? `Package: ${item.packageUrl}.` : ''}`,
   })),
+  ...projects.flatMap(item => item.sections.map(section => ({
+    title: `${item.title}: ${section.title}`, href: '#projects',
+    keywords: `project features ${item.title} ${section.title}`,
+    text: `${item.title} — ${section.title}: ${section.items.join(' ')} ${item.note}`,
+  }))),
   {
     title: 'Skills & technologies', href: '#skills', keywords: 'skill stack technology tool language framework expertise programming code coding frontend backend mobile database react next node flutter django hono',
     text: `Listed skills: ${skills.map((item) => item.name).join(', ')}. ${services.map((item) => `${item.title}: ${item.description}`).join(' ')} Project technologies: ${[...new Set(projects.flatMap((item) => item.stack))].join(', ')}. Tools: ${tools.map((item) => item.name).join(', ')}.`,

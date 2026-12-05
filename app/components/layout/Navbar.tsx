@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, MapPin, Menu, X } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
 import { navItems, profile } from '@/lib/content';
 import { Button } from '@/components/ui/button';
 import {
@@ -23,43 +22,32 @@ const initials = profile.name
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('#Home');
-  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    let frame = 0;
-    const sections = navItems.map(({ href }) => ({ href, element: document.querySelector(href) }));
-
-    const updateNavigation = () => {
-      setScrolled(window.scrollY > 64);
-      const current = [...sections].reverse().find(({ element }) => element && element.getBoundingClientRect().top <= 180);
-      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
-      setActiveSection(atBottom ? '#contact' : current?.href ?? '#Home');
-      frame = 0;
-    };
-    const scheduleUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateNavigation);
-    };
-
-    updateNavigation();
-    window.addEventListener('scroll', scheduleUpdate, { passive: true });
-    window.addEventListener('resize', scheduleUpdate);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', scheduleUpdate);
-      window.removeEventListener('resize', scheduleUpdate);
-    };
+    if (!('IntersectionObserver' in window)) return;
+    const sections = ['#Home', ...navItems.map(item => item.href)];
+    const visible = new Set<string>();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const href = `#${entry.target.id}`;
+        if (entry.isIntersecting) visible.add(href);
+        else visible.delete(href);
+      });
+      const current = [...sections].reverse().find(href => visible.has(href));
+      if (current) setActiveSection(current);
+    }, { rootMargin: '-112px 0px -55% 0px', threshold: 0 });
+    sections.forEach(href => {
+      const section = document.querySelector(href);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6">
-      <motion.div
-        initial={false}
-        animate={{ maxWidth: scrolled ? 1088 : 1200, y: scrolled ? 6 : 0, paddingTop: scrolled ? 10 : 16, paddingBottom: scrolled ? 10 : 16 }}
-        transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 240, damping: 30, mass: 0.8 }}
-        data-scrolled={scrolled}
-        className="navbar-shell pointer-events-auto mx-auto flex w-full items-center justify-between gap-3 rounded-full px-4 sm:px-5"
+      <div
+        className="navbar-shell pointer-events-auto mx-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-full px-4 py-3 sm:px-5"
       >
         <a href="#Home" aria-label={`${profile.name}, back to top`} className="shrink-0 rounded-full px-2 font-mono text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
           {initials}
@@ -72,15 +60,8 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               aria-current={activeSection === item.href ? 'location' : undefined}
-              className="relative rounded-full px-3 py-2.5 font-mono text-[11px] tracking-wide text-muted-foreground uppercase transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=location]:text-primary"
+              className="relative rounded-full px-3 py-2.5 font-mono text-[11px] tracking-wide text-muted-foreground uppercase transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=location]:bg-accent aria-[current=location]:text-primary"
             >
-              {activeSection === item.href && (
-                <motion.span
-                  layoutId={reduceMotion ? undefined : 'active-nav-pill'}
-                  className="absolute inset-0 rounded-full bg-accent"
-                  transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 32 }}
-                />
-              )}
               <span className="relative z-10">{item.name}</span>
             </a>
           ))}
@@ -105,7 +86,7 @@ export function Navbar() {
                 <Menu className="size-4" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" showCloseButton={false} className="mobile-nav-panel" overlayClassName="mobile-nav-overlay" data-lenis-prevent>
+            <SheetContent side="right" showCloseButton={false} className="mobile-nav-panel" overlayClassName="mobile-nav-overlay">
               <div aria-hidden className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-primary/10 blur-3xl" />
               <SheetHeader className="relative px-6 pt-7 pb-4">
                 <div className="mb-8 flex items-center justify-between">
@@ -121,9 +102,9 @@ export function Navbar() {
                 <SheetDescription className="mt-1.5 text-sm">A little about me, and what I build.</SheetDescription>
               </SheetHeader>
               <nav aria-label="Mobile navigation" className="relative px-4">
-                <motion.ul initial={reduceMotion ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.055, delayChildren: reduceMotion ? 0 : 0.08 } } }} className="space-y-1.5">
+                <ul className="space-y-1.5">
                   {navItems.map((item, index) => (
-                    <motion.li key={item.href} variants={{ hidden: { opacity: 0, x: 16 }, visible: { opacity: 1, x: 0, transition: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } } }}>
+                    <li key={item.href}>
                       <SheetClose asChild>
                         <a
                           href={item.href}
@@ -135,9 +116,9 @@ export function Navbar() {
                           <ArrowUpRight aria-hidden className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-aria-[current=location]:text-primary motion-reduce:transition-none" />
                         </a>
                       </SheetClose>
-                    </motion.li>
+                    </li>
                   ))}
-                </motion.ul>
+                </ul>
               </nav>
               <div className="relative mt-auto px-6 pt-8 pb-6">
                 <p className="mb-3 text-sm text-muted-foreground">Have something in mind?</p>
@@ -151,7 +132,7 @@ export function Navbar() {
             </SheetContent>
           </Sheet>
         </div>
-      </motion.div>
+      </div>
     </header>
   );
 }

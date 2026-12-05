@@ -1,13 +1,10 @@
+import Image from 'next/image';
 import { Container, HardDrive, Zap, type LucideIcon } from 'lucide-react';
 import { SiCoolify, SiStripe } from 'react-icons/si';
 import type { IconType } from 'react-icons';
 import { tools } from '@/lib/content';
 import { Reveal } from '@/app/components/motion/Reveal';
-import { LogoMarquee } from '@/app/components/motion/LogoMarquee';
-
-// Plain <img> is used for these logos (not next/image) since Next's image
-// optimizer doesn't process SVGs without extra config, and these are tiny
-// static assets where optimization wouldn't help anyway.
+import { TechnologyList } from '@/app/components/motion/TechnologyList';
 
 const platformIcons: Record<string, IconType | LucideIcon> = {
   Dokploy: Container,
@@ -23,7 +20,7 @@ export function Tools() {
     return {
       name: tool.name,
       icon: tool.logo ? (
-        <img
+        <Image
           src={tool.logo}
           alt=""
           width={28}
@@ -44,7 +41,7 @@ export function Tools() {
       </Reveal>
 
       <div className="mx-auto max-w-5xl">
-        <LogoMarquee label="Tools and platforms" items={items} duration={44} />
+        <TechnologyList label="Tools and platforms" items={items} duration={45} />
       </div>
     </section>
   );

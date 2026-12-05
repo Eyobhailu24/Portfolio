@@ -1,13 +1,16 @@
+export { projects } from './projects';
+export type { Project } from './projects';
+export { formatExperienceDate } from './experience-dates.mjs';
+
 // Single source of truth for every real fact on the site.
 // Replaces the old app/datas/files.js, app/datas/data.js, and root data/index.js.
 
 export const profile = {
   name: 'Eyob Hailu',
-  role: 'Full-Stack Developer',
+  role: 'Senior Full Stack Developer',
   location: 'Missouri, United States',
   education:
     'Currently enrolled at Lincoln University (Missouri); B.Sc. in Computer Science, Hawassa University',
-  avatar: '/finalcv.jpg',
   resumeUrl: '/eyob-hailu-cv.pdf',
   email: 'eyobhailu246@gmail.com',
   phone: '+15736165023',
@@ -15,13 +18,8 @@ export const profile = {
   linkedin:
     'https://www.linkedin.com/in/eyob-hailu-58b240202/',
   responseTime: 'Usually within 24 hours',
-  bio: "I'm a passionate full-stack developer focused on the MERN stack (MongoDB, Express.js, React, and Node.js). After graduating from Hawassa University with a strong foundation in software development and problem-solving, I've worked across multiple projects — from designing intuitive user interfaces to building efficient, scalable server-side systems. I'm currently enrolled at Lincoln University in Missouri, continuing my education alongside my development work. I enjoy turning ideas into functional products and thrive in collaborative environments where creativity and technology meet.",
+  bio: "I'm a Senior Full Stack Developer building thoughtful interfaces, reliable APIs, and connected applications. My work spans web and mobile platforms, reusable developer tools, and AI-assisted research. After earning my B.Sc. in Computer Science at Hawassa University, I continued my education at Lincoln University in Missouri, where I now work as a Graduate Assistant. I build tools to collect and share agricultural research data, explore computer-vision models, and develop ways to connect research with sensors and software. I enjoy turning complex ideas into clear, useful products.",
 } as const;
-
-export const highlights = [
-  { value: '10+', label: 'Projects Delivered' },
-  { value: '3', label: 'Companies Worked With' },
-] as const;
 
 export const navItems = [
   { name: 'About', href: '#about' },
@@ -70,6 +68,10 @@ export const skills = [
   { name: 'React Native' },
   { name: 'Python' },
   { name: 'FastAPI' },
+  { name: 'PostgreSQL' },
+  { name: 'TypeScript' },
+  { name: 'PyTorch' },
+  { name: 'Computer Vision' },
   { name: 'shadcn/ui' },
   { name: 'Dokploy' },
   { name: 'Coolify' },
@@ -94,7 +96,7 @@ export const services = [
   {
     title: 'Mobile Development',
     description:
-      'Building cross-platform mobile apps with Flutter.',
+      'Building cross-platform mobile apps with React Native, Expo, and Flutter.',
   },
   {
     title: 'UI Engineering',
@@ -104,7 +106,7 @@ export const services = [
   {
     title: 'Database & ORM',
     description:
-      'Modeling and managing data with MongoDB and Drizzle ORM.',
+      'Modeling reliable data flows with PostgreSQL, MongoDB, and Drizzle ORM.',
   },
   {
     title: 'Realtime & APIs',
@@ -113,78 +115,35 @@ export const services = [
   },
 ] as const;
 
-export type Project = {
-  id: number;
-  title: string;
-  description: string;
-  stack: string[];
-  img?: string;
-  link: string;
-};
-
-export const projects: Project[] = [
-  {
-    id: 1,
-    title: 'Yehager Bahil Libs',
-    description:
-      'An e-commerce platform for Ethiopian traditional clothing, with regional collections, custom design uploads, group orders, secure checkout, and worldwide shipping.',
-    stack: [
-      'Next.js',
-      'React',
-      'TypeScript',
-      'Tailwind CSS',
-      'Hono',
-      'PostgreSQL',
-      'Drizzle ORM',
-      'Kysely',
-      'TanStack Query',
-      'Stripe',
-      'NextAuth',
-      'Google OAuth',
-      'Cloudinary',
-    ],
-    img: '/image.png',
-    link: 'https://yehagerbahillibs.com/',
-  },
-  {
-    id: 2,
-    title: 'The Wild Oasis',
-    description:
-      'A modern, visually immersive demo site for a luxury cabin retreat, built with Next.js and authenticated via NextAuth. Focused on fast performance and a smooth, polished user experience.',
-    stack: ['Next.js', 'React', 'NextAuth'],
-    img: '/wild.jpg',
-    link: 'https://the-wild-oasis-website-demo-roan.vercel.app/',
-  },
-  {
-    id: 3,
-    title: 'Eyob & Biruh Foundation',
-    description:
-      'A charity foundation website highlighting food, medical care, clothing, and education programs for street children in Addis Ababa. Visitors can explore the foundation\'s mission, discover its programs, and get in touch.',
-    stack: ['Next.js', 'Tailwind CSS', 'shadcn/ui'],
-    img: '/charity.png',
-    link: 'https://eandbfoundation.org/',
-  },
-];
-
 export type ExperienceItem = {
   id: number;
   role: string;
   company: string;
-  kind: 'Professional experience' | 'Internship';
+  kind: 'Professional experience' | 'Internship' | 'Graduate assistantship';
   startDate: string;
-  endDate: string;
+  endDate: string | null;
   location: string;
   highlights: string[];
   stack: string[];
 };
 
-export function formatExperienceDate(value: string) {
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(`${value}-01T00:00:00Z`));
-}
-
 export const experience: ExperienceItem[] = [
+  {
+    id: 4,
+    role: 'Graduate Assistant',
+    company: 'Lincoln University',
+    kind: 'Graduate assistantship',
+    startDate: '2026-08-17',
+    endDate: null,
+    location: 'Missouri, United States',
+    highlights: [
+      'Build and use AGR Survey to collect agricultural measurements, organize dated observations, import notebook/CSV data, and share findings through reports and document/spreadsheet exports.',
+      'Develop AI-assisted research workflows for measurement analysis, group comparisons, note search, and retrieval of reference documents with source citations.',
+      'Explore object-detection models through YOLO26 Vision Studio, combining a React dashboard with FastAPI inference, saved experiments, evaluation, and benchmarking tools.',
+      'Develop web applications and APIs while investigating future connections between research datasets, computer vision, sensors, and connected applications.',
+    ],
+    stack: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'AI SDK', 'Ultralytics', 'PyTorch', 'Google APIs'],
+  },
   {
     id: 3,
     role: 'Senior Full-Stack Developer',

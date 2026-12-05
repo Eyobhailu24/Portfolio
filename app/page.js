@@ -1,6 +1,7 @@
+import { SocialRail } from './components/layout/SocialRail';
+import { PortfolioIntro } from './components/motion/PortfolioIntro';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
-import { ScrollProgress } from './components/layout/ScrollProgress';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { Education } from './components/sections/Education';
@@ -10,18 +11,18 @@ import { Tools } from './components/sections/Tools';
 import { Projects } from './components/sections/Projects';
 import { Experience } from './components/sections/Experience';
 import { Contact } from './components/sections/Contact';
-import { AmbientGlow } from './components/motion/AmbientGlow';
-import { PortfolioIntro } from './components/motion/PortfolioIntro';
+import { ScrollReveal } from './components/motion/ScrollReveal';
 
 export default function Page() {
   return (
-    <PortfolioIntro>
-      <div className="relative isolate min-h-screen bg-background text-foreground">
-        {/* Keep one continuous glow behind every section as the page scrolls. */}
-        <AmbientGlow className="fixed -z-10" />
-        <ScrollProgress />
+    <div className="relative isolate min-h-screen bg-background text-foreground">
+      <PortfolioIntro />
+      <div id="portfolio-content">
+        <ScrollReveal />
+        <a href="#main-content" className="skip-link">Skip to content</a>
         <Navbar />
-        <main className="relative min-h-screen overflow-x-clip pt-24">
+        <SocialRail />
+        <main id="main-content" tabIndex={-1} className="relative min-h-screen overflow-x-clip pt-24 outline-none">
           <Hero />
           <About />
           <Education />
@@ -34,6 +35,6 @@ export default function Page() {
         <Footer />
         <PortfolioChat />
       </div>
-    </PortfolioIntro>
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import {
   SiNextdotjs, SiNodedotjs, SiPython, SiReact, SiShadcnui, SiSocketdotio, SiTailwindcss,
 } from 'react-icons/si';
 import { skills } from '@/lib/content';
-import { LogoMarquee } from '@/app/components/motion/LogoMarquee';
+import { TechnologyList } from '@/app/components/motion/TechnologyList';
 
 const icons: Record<string, IconType | LucideIcon> = {
   'React.js': SiReact,
@@ -33,7 +33,7 @@ const icons: Record<string, IconType | LucideIcon> = {
   GitHub: SiGithub,
 };
 
-export function SkillsMarquee() {
+export function Technologies() {
   const items = skills.map(({ name }) => {
     const Icon = icons[name] ?? (name === 'REST APIs' ? Waypoints : name === 'NextAuth' ? ShieldCheck : Code2);
     return { name, icon: <Icon className="size-7" /> };
@@ -45,7 +45,7 @@ export function SkillsMarquee() {
         <span className="text-brand">{'// '}</span>
         My Skills &amp; Technologies
       </h3>
-      <LogoMarquee label="Skills and technologies" items={items} duration={72} />
+      <TechnologyList label="Skills and technologies" items={items} />
     </div>
   );
 }

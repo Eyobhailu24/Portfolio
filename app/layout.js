@@ -3,7 +3,6 @@ import './globals.css';
 import { ThemeProvider } from './provider';
 import { Toaster } from 'react-hot-toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { SmoothScrollProvider } from './components/motion/SmoothScrollProvider';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -16,11 +15,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Eyob Hailu — Full-Stack Developer",
+  title: "Eyob Hailu — Senior Full Stack Developer",
   description:
-    'Portfolio of Eyob Hailu, a full-stack developer specializing in the MERN stack and modern full-stack web apps.',
+    'Portfolio of Eyob Hailu, a Senior Full Stack Developer building web and mobile platforms, developer tools, and AI-assisted research applications.',
   icons: {
-    icon: '/Portfolio.jpg',
+    icon: '/icon.svg',
   },
 };
 
@@ -37,10 +36,8 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           <TooltipProvider>
-            <SmoothScrollProvider>
-              <Toaster position="top-center" />
-              {children}
-            </SmoothScrollProvider>
+            <Toaster position="top-center" />
+            {children}
           </TooltipProvider>
         </ThemeProvider>
       </body>

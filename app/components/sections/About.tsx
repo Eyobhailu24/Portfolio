@@ -1,65 +1,59 @@
-import { Building2, Code2 } from 'lucide-react';
-import { highlights, profile } from '@/lib/content';
+import { ArrowUpRight, Building2, Code2, Layers3, Waypoints } from 'lucide-react';
+import { experience, profile } from '@/lib/content';
+import { projects } from '@/lib/projects';
 import { Reveal } from '@/app/components/motion/Reveal';
-import { SkillsMarquee } from './SkillsMarquee';
+import { Technologies } from './Technologies';
 
+const highlights = [{ value: String(projects.length), label: 'Projects in this portfolio' }, { value: String(experience.length), label: 'Teams & organizations' }];
 const statIcons = [Code2, Building2];
+const approach = [
+  { number: '01', title: 'Start with the experience.', description: 'Clear, accessible interfaces that feel natural to use.', icon: Layers3 },
+  { number: '02', title: 'Build on solid foundations.', description: 'Maintainable code, thoughtful APIs, and reliable data.', icon: Waypoints },
+  { number: '03', title: 'Bring it all together.', description: 'From the first idea to a product ready for the real world.', icon: Code2 },
+];
 
 export function About() {
   return (
-    <section id="about" className="relative px-6 py-24 md:py-32">
-      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,340px)_1fr] lg:gap-16">
-        <Reveal from="left" className="relative mx-auto w-full max-w-xs lg:mx-0">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
-            <img
-              src={profile.avatar}
-              alt={profile.name}
-              className="h-full w-full object-cover object-top grayscale contrast-110 brightness-90"
-            />
-            <div className="absolute inset-0 bg-sky-500/15 mix-blend-color" />
-            <div className="absolute inset-0 shadow-[inset_0_0_100px_40px_rgba(0,0,0,0.55)]" />
-          </div>
-        </Reveal>
-
-        <div>
-          <p className="text-brand mb-3 font-mono text-xs font-medium tracking-[0.2em] uppercase">
-            {'// About Me'}
-          </p>
-          <Reveal delay={0.05}>
-            <h2 className="text-3xl font-bold text-balance sm:text-4xl">
-              I&apos;m {profile.name}, a developer who values{' '}
-              <span className="text-brand">clean code</span> and{' '}
-              <span className="text-brand">reliability</span>.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {profile.bio}
-            </p>
-          </Reveal>
-
-          <Reveal
-            delay={0.25}
-            className="mt-8 flex flex-wrap gap-x-10 gap-y-4 pt-4"
-          >
-            {highlights.map((item, i) => {
-              const Icon = statIcons[i] ?? Code2;
+    <section id="about" aria-labelledby="about-heading" className="relative px-6 py-24 md:py-32">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-start gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <Reveal>
+          <p className="text-brand mb-3 font-mono text-xs font-medium tracking-[0.2em] uppercase">{'// A little background'}</p>
+          <h2 id="about-heading" className="text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+            About <span className="text-brand">Me.</span>
+          </h2>
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-base">{profile.bio}</p>
+          <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-border pt-6">
+            {highlights.map((item, index) => {
+              const Icon = statIcons[index] ?? Code2;
               return (
-                <div key={item.label} className="flex items-center gap-3">
-                  <span className="text-brand flex size-10 items-center justify-center rounded-lg bg-sky-400/10">
-                    <Icon className="size-4" />
-                  </span>
-                  <div>
-                    <p className="text-xl font-bold">{item.value}</p>
-                    <p className="text-xs text-muted-foreground uppercase">{item.label}</p>
-                  </div>
+                <div key={item.label}>
+                  <dt className="flex items-center gap-2 text-[11px] text-muted-foreground"><Icon aria-hidden className="size-3.5 shrink-0 text-primary" />{item.label}</dt>
+                  <dd className="mt-2 text-3xl font-semibold tracking-tight">{item.value}<span className="text-brand">.</span></dd>
                 </div>
               );
             })}
-          </Reveal>
-        </div>
+          </dl>
+        </Reveal>
+        <Reveal className="glass-panel rounded-2xl p-6 sm:p-7" delay={0.06}>
+          <div className="mb-7 flex items-center justify-between gap-3">
+            <p className="font-mono text-[11px] tracking-[0.15em] text-muted-foreground uppercase">How I approach the work</p>
+            <ArrowUpRight aria-hidden className="size-4 text-primary" />
+          </div>
+          <ol className="space-y-7">
+            {approach.map(({ number, title, description, icon: Icon }) => (
+              <li key={number} className="flex gap-4">
+                <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/15 bg-primary/5 text-primary"><Icon className="size-4" /></span>
+                <div>
+                  <span className="font-mono text-[10px] text-primary">{number} /</span>
+                  <h3 className="mt-1 text-sm font-medium">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
       </div>
-      <SkillsMarquee />
+      <Technologies />
     </section>
   );
 }

@@ -27,7 +27,7 @@ export function Skills() {
         {services.map((service, index) => {
           const Icon = icons[index] ?? Code2;
           return (
-            <Reveal key={service.title} delay={staggerDelay(index)}>
+            <Reveal key={service.title} from={index % 3 === 0 ? 'left' : index % 3 === 2 ? 'right' : 'up'} delay={staggerDelay(index % 3)}>
               <Card className="glass-panel h-full py-6 transition-transform duration-300 motion-safe:hover:-translate-y-1">
                 <CardContent className="flex flex-col gap-4">
                   <span className="text-brand flex size-10 items-center justify-center rounded-lg bg-sky-400/10">
