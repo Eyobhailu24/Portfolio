@@ -45,6 +45,19 @@ test('the current role and assistant records reflect the confirmed assistantship
   assert.ok(!knowledge.some(record => record.text.includes('current employment elsewhere is not recorded')));
 });
 
+test('Flash Delivery publishes the approved four-role demo sign-ins only on its detail record', () => {
+  const flash = projects.find(project => project.slug === 'flash-delivery');
+  assert.equal(flash.demoAccess.password, '12345678');
+  assert.equal(new URL(flash.demoAccess.loginUrl).pathname, '/login');
+  assert.deepEqual(flash.demoAccess.accounts.map(({ role, phone, dashboardPath }) => [role, phone, dashboardPath]), [
+    ['Customer', '+251911111111', '/'],
+    ['Business', '+251900000006', '/business'],
+    ['Driver', '+251940404040', '/delivery-man'],
+    ['Admin', '+251900000005', '/admin'],
+  ]);
+  assert.equal(projects.filter(project => project.demoAccess).length, 1);
+});
+
 test('project retrieval includes research sharing, AI, and package workflows', () => {
   const sharing = retrieveDocuments(knowledge, [{ role: 'user', content: 'How does AGR Survey export and share data with Google Sheets?' }]);
   assert.ok(sharing.some(record => /Export and share/.test(record.title)));

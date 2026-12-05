@@ -10,6 +10,7 @@ import { ThemeToggle } from '@/app/components/layout/ThemeToggle';
 import { ScrollReveal } from '@/app/components/motion/ScrollReveal';
 import { Reveal } from '@/app/components/motion/Reveal';
 import { Button } from '@/components/ui/button';
+import { ProjectDemoAccess } from '@/app/components/sections/ProjectDemoAccess';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -45,8 +46,10 @@ export default async function ProjectPage({ params }: Props) {
           <Button asChild className="rounded-full"><a href={action.href} target="_blank" rel="noopener noreferrer">{action.label} <ArrowUpRight aria-hidden className="size-4" /></a></Button>
           {project.repoUrl && project.repoUrl !== action.href && <Button asChild variant="outline" className="rounded-full"><a href={project.repoUrl} target="_blank" rel="noopener noreferrer">View repository <GitFork aria-hidden className="size-4" /></a></Button>}
           {project.docsUrl && <Button asChild variant="outline" className="rounded-full"><a href={project.docsUrl} target="_blank" rel="noopener noreferrer">Documentation <ArrowUpRight aria-hidden className="size-4" /></a></Button>}
+          {project.demoAccess && <Button asChild variant="outline" className="rounded-full"><a href="#demo-access">Try the dashboards <ArrowUpRight aria-hidden className="size-4" /></a></Button>}
         </div>
         {project.img && <div className="glass-panel relative mt-12 aspect-video overflow-hidden rounded-2xl"><Image src={project.img} alt={`${project.title} website preview`} fill sizes="(min-width: 1024px) 976px, 92vw" className="object-cover" /></div>}
+        {project.demoAccess && <ProjectDemoAccess access={project.demoAccess} />}
         <div className="mt-14 grid gap-10 border-t border-border/50 pt-10 lg:grid-cols-[1.4fr_1fr]">
           <Reveal from="left"><p className="mb-4 font-mono text-[10px] tracking-[0.2em] text-primary uppercase">The overview</p><h2 className="text-2xl font-semibold tracking-tight">What I built.</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{project.overview}</p></Reveal>
           <Reveal from="right"><h2 className="mb-4 font-mono text-[10px] tracking-[0.2em] text-primary uppercase">Technology stack</h2><ul className="flex flex-wrap gap-2">{project.stack.map(tech => <li key={tech} className="rounded-lg border border-border/40 bg-surface px-3 py-2 font-mono text-[11px] text-muted-foreground">{tech}</li>)}</ul></Reveal>

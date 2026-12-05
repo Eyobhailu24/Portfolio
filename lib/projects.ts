@@ -21,6 +21,11 @@ export type Project = {
   workflow: string[];
   note: string;
   commands?: string[];
+  demoAccess?: {
+    loginUrl: string;
+    password: string;
+    accounts: { role: string; phone: string; dashboardPath: string; description: string }[];
+  };
 };
 
 // Descriptions come from the project READMEs, manifests, and implemented modules.
@@ -53,6 +58,17 @@ export const projects: Project[] = [
     repoUrl:
       'https://github.com/Eyobhailu24/Flash-Go-Delivery',
     status: 'Live site',
+    // Intentionally public credentials for the owner's synthetic demo environment.
+    demoAccess: {
+      loginUrl: 'https://flash-go-delivery-production-d061e46f.up.railway.app/login',
+      password: '12345678',
+      accounts: [
+        { role: 'Customer', phone: '+251911111111', dashboardPath: '/', description: 'Explore the storefront, cart, order history, and customer account.' },
+        { role: 'Business', phone: '+251900000006', dashboardPath: '/business', description: 'Review business orders, menu categories, products, and account screens.' },
+        { role: 'Driver', phone: '+251940404040', dashboardPath: '/delivery-man', description: 'See the driver dashboard, delivery offers, route map, and trip workflow.' },
+        { role: 'Admin', phone: '+251900000005', dashboardPath: '/admin', description: 'Explore administration dashboards for users, businesses, drivers, and orders.' },
+      ],
+    },
     overview:
       'Flash Delivery brings ordering, business operations, and driver fulfillment into one connected product. I work across its Next.js website, Hono API, PostgreSQL data model, and Expo mobile application, with Telegram as another entry point into the service.',
     sections: [
