@@ -105,6 +105,7 @@ export function PortfolioChat() {
               [
                 '#about',
                 '#education',
+                '#certificates',
                 '#skills',
                 '#projects',
                 '#experience',

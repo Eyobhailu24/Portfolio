@@ -5,6 +5,7 @@ import { Footer } from './components/layout/Footer';
 import { Hero } from './components/sections/Hero';
 import { About } from './components/sections/About';
 import { Education } from './components/sections/Education';
+import { Certificates } from './components/sections/Certificates';
 import { PortfolioChat } from './components/chat/PortfolioChat';
 import { Skills } from './components/sections/Skills';
 import { Tools } from './components/sections/Tools';
@@ -26,6 +27,7 @@ export default function Page() {
           <Hero />
           <About />
           <Education />
+          <Certificates />
           <Skills />
           <Tools />
           <Projects />

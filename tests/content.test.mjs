@@ -11,11 +11,14 @@ const compile = async name => ts.transpileModule(await readFile(new URL(`../lib/
 const moduleUrl = code => `data:text/javascript;base64,${Buffer.from(code).toString('base64')}`;
 const projectUrl = moduleUrl(await compile('projects'));
 const { projects } = await import(projectUrl);
+const certificateUrl = moduleUrl(await compile('certificates'));
 const contentUrl = moduleUrl((await compile('content'))
   .replaceAll(/(['"])\.\/projects\1/g, JSON.stringify(projectUrl))
   .replaceAll(/(['"])\.\/experience-dates\.mjs\1/g, JSON.stringify(new URL('../lib/experience-dates.mjs', import.meta.url).href)));
 const { profile, experience } = await import(contentUrl);
-const { knowledge } = await import(moduleUrl((await compile('chat-knowledge')).replaceAll(/(['"])\.\/content\1/g, JSON.stringify(contentUrl))));
+const { knowledge } = await import(moduleUrl((await compile('chat-knowledge'))
+  .replaceAll(/(['"])\.\/content\1/g, JSON.stringify(contentUrl))
+  .replaceAll(/(['"])\.\/certificates\1/g, JSON.stringify(certificateUrl))));
 
 test('every project has a unique route, an appropriate destination, and case-study content', async () => {
   assert.equal(projects.length, 15);
@@ -43,6 +46,13 @@ test('the current role and assistant records reflect the confirmed assistantship
   assert.match(current[0].title, /Graduate Assistant at Lincoln University/);
   assert.match(current[0].text, /This is an ongoing role/);
   assert.ok(!knowledge.some(record => record.text.includes('current employment elsewhere is not recorded')));
+});
+
+test('the assistant retrieves certificate records without overstating the AWS credential', () => {
+  const aws = retrieveDocuments(knowledge, [{ role: 'user', content: 'What is his AWS Cloud Practitioner certificate?' }]);
+  assert.ok(aws.some(record => record.href === '#certificates' && /not the AWS Certified Cloud Practitioner exam credential/.test(record.text)));
+  const udacity = retrieveDocuments(knowledge, [{ role: 'user', content: 'Udacity Programming Fundamentals certificate' }]);
+  assert.ok(udacity.some(record => record.title === 'Programming Fundamentals' && record.href === '#certificates'));
 });
 
 test('Flash Delivery publishes the approved four-role demo sign-ins only on its detail record', () => {
