@@ -162,7 +162,7 @@ export const experience: ExperienceItem[] = [
   {
     id: 3,
     role: 'Senior Full-Stack Developer',
-    company: 'A and B Consultancy',
+    company: 'E and B Business Consultancy',
     kind: 'Professional experience',
     startDate: '2026-02',
     endDate: '2026-08',
