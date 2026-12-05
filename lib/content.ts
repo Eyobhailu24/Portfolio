@@ -8,7 +8,7 @@ export { formatExperienceDate } from './experience-dates.mjs';
 export const profile = {
   name: 'Eyob Hailu',
   role: 'Senior Full Stack Developer',
-  location: 'Missouri, United States',
+  location: 'Jefferson City, Missouri, United States',
   education:
     'Currently enrolled at Lincoln University (Missouri); B.Sc. in Computer Science, Hawassa University',
   resumeUrl: '/eyob-hailu-cv.pdf',
@@ -119,7 +119,10 @@ export type ExperienceItem = {
   id: number;
   role: string;
   company: string;
-  kind: 'Professional experience' | 'Internship' | 'Graduate assistantship';
+  kind:
+    | 'Professional experience'
+    | 'Internship'
+    | 'Graduate assistantship';
   startDate: string;
   endDate: string | null;
   location: string;
@@ -135,14 +138,25 @@ export const experience: ExperienceItem[] = [
     kind: 'Graduate assistantship',
     startDate: '2026-08-17',
     endDate: null,
-    location: 'Missouri, United States',
+    location: 'Jefferson City, Missouri, United States',
     highlights: [
       'Build and use AGR Survey to collect agricultural measurements, organize dated observations, import notebook/CSV data, and share findings through reports and document/spreadsheet exports.',
       'Develop AI-assisted research workflows for measurement analysis, group comparisons, note search, and retrieval of reference documents with source citations.',
       'Explore object-detection models through YOLO26 Vision Studio, combining a React dashboard with FastAPI inference, saved experiments, evaluation, and benchmarking tools.',
       'Develop web applications and APIs while investigating future connections between research datasets, computer vision, sensors, and connected applications.',
     ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'AI SDK', 'Ultralytics', 'PyTorch', 'Google APIs'],
+    stack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Python',
+      'FastAPI',
+      'PostgreSQL',
+      'AI SDK',
+      'Ultralytics',
+      'PyTorch',
+      'Google APIs',
+    ],
   },
   {
     id: 3,
@@ -157,7 +171,18 @@ export const experience: ExperienceItem[] = [
       'Built web applications using Next.js, Hono, Django, and NestJS, with shadcn/ui for the interfaces.',
       'Worked with cloud services and application deployment using AWS S3, AWS Lambda, Hostinger, Dokploy, and Coolify.',
     ],
-    stack: ['Next.js', 'Hono', 'Django', 'NestJS', 'shadcn/ui', 'AWS S3', 'AWS Lambda', 'Hostinger', 'Dokploy', 'Coolify'],
+    stack: [
+      'Next.js',
+      'Hono',
+      'Django',
+      'NestJS',
+      'shadcn/ui',
+      'AWS S3',
+      'AWS Lambda',
+      'Hostinger',
+      'Dokploy',
+      'Coolify',
+    ],
   },
   {
     id: 2,
@@ -170,9 +195,14 @@ export const experience: ExperienceItem[] = [
     highlights: [
       'Contributed to building a full ERP system from scratch using Next.js and Hono.',
       'Developed frontend features with Next.js and backend APIs with Hono.',
-      'Used Cloudflare\'s S3-compatible storage for files and OpenAPI for API specifications and documentation.',
+      "Used Cloudflare's S3-compatible storage for files and OpenAPI for API specifications and documentation.",
     ],
-    stack: ['Next.js', 'Hono', 'Cloudflare Storage', 'OpenAPI'],
+    stack: [
+      'Next.js',
+      'Hono',
+      'Cloudflare Storage',
+      'OpenAPI',
+    ],
   },
   {
     id: 1,
@@ -187,7 +217,12 @@ export const experience: ExperienceItem[] = [
       'Programmed temperature sensing and fan/heater control, streaming device status to the app in real time.',
       'Built a responsive interface for average, minimum, and maximum temperatures and live device status; debugged data parsing and optimized incoming updates.',
     ],
-    stack: ['Flutter', 'Arduino', 'Bluetooth', 'flutter_bluetooth_serial'],
+    stack: [
+      'Flutter',
+      'Arduino',
+      'Bluetooth',
+      'flutter_bluetooth_serial',
+    ],
   },
 ];
 
