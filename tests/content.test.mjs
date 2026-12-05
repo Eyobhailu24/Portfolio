@@ -18,7 +18,7 @@ const { profile, experience } = await import(contentUrl);
 const { knowledge } = await import(moduleUrl((await compile('chat-knowledge')).replaceAll(/(['"])\.\/content\1/g, JSON.stringify(contentUrl))));
 
 test('every project has a unique route, an appropriate destination, and case-study content', async () => {
-  assert.equal(projects.length, 14);
+  assert.equal(projects.length, 15);
   assert.equal(new Set(projects.map(project => project.slug)).size, projects.length);
   for (const project of projects) {
     assert.match(project.slug, /^[a-z0-9-]+$/);
@@ -29,7 +29,9 @@ test('every project has a unique route, an appropriate destination, and case-stu
   }
   assert.equal(projects[0].title, 'Flash Delivery');
   assert.equal(projects[0].img, '/flash_delivery.png');
-  assert.ok(!projects.some(project => /yehager/i.test(project.title)));
+  const yehager = projects.find(project => project.slug === 'yehager-bahil-libs');
+  assert.equal(yehager?.title, 'Yehager Bahil Libs');
+  assert.equal(yehager?.img, '/image.png');
 });
 
 test('the current role and assistant records reflect the confirmed assistantship', () => {
@@ -50,4 +52,6 @@ test('project retrieval includes research sharing, AI, and package workflows', (
   assert.ok(ai.some(record => /AI grounded in research records/.test(record.title)));
   const packages = retrieveDocuments(knowledge, [{ role: 'user', content: 'What does the Eyoben UI command-line installer do?' }]);
   assert.ok(packages.some(record => /UI library and command-line tools/.test(record.title)));
+  const yehager = retrieveDocuments(knowledge, [{ role: 'user', content: 'How does Yehager Bahil Libs handle family and event ordering?' }]);
+  assert.ok(yehager.some(record => /Family and event ordering/.test(record.title)));
 });
