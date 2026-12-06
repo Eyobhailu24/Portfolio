@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { ArrowUpRight, Award, LayoutGrid, Network, Search, X } from 'lucide-react';
 import { certificates, certificateImage, certificatePdfUrl, type Certificate } from '@/lib/certificates';
+import { DeductionText } from '@/app/components/motion/DeductionText';
 
 const CertificateBoard = dynamic(() => import('./CertificateBoard'), {
   loading: () => <div className="certificate-board-loading" role="status">Setting the scene…</div>,
@@ -99,7 +100,7 @@ export function CertificateCollection() {
                 </button>
                 <div className="flex flex-1 flex-col p-5">
                   <p className="text-xs text-muted-foreground">{item.issuer}</p>
-                  <h3 className="mt-2 text-lg font-semibold leading-snug"><button type="button" className="rounded-sm text-left hover:text-primary" onClick={event => open(item, event.currentTarget)}>{item.title}</button></h3>
+                  <h3 className="mt-2 text-lg font-semibold leading-snug"><button type="button" className="rounded-sm text-left hover:text-primary" onClick={event => open(item, event.currentTarget)}><DeductionText>{item.title}</DeductionText></button></h3>
                   <p className="mt-3 flex items-center gap-1.5 text-xs text-muted-foreground"><Award aria-hidden className="size-3.5 text-primary" />{item.kind}</p>
                   <div className="mt-auto flex items-center justify-between gap-3 pt-5 text-xs">
                     <span className="text-muted-foreground">{item.date}</span>

@@ -3,6 +3,8 @@ import { ArrowUpRight, BriefcaseBusiness, GraduationCap, MapPin } from 'lucide-r
 import { experience, formatExperienceDate, type ExperienceItem } from '@/lib/content';
 import { Badge } from '@/components/ui/badge';
 import { SectionHeading } from '@/app/components/motion/SectionHeading';
+import { DeductionText } from '@/app/components/motion/DeductionText';
+import { EvidenceText } from '@/app/components/motion/EvidenceText';
 
 function Period({ job }: { job: ExperienceItem }) {
   return (
@@ -40,14 +42,14 @@ function TimelineEntry({ job, index }: { job: ExperienceItem; index: number }) {
             <span className="rounded-full bg-control/60 px-3 py-1 font-mono text-[10px] tracking-wide text-muted-foreground">{job.kind}</span>
           </div>
           <p className="mb-3 font-mono text-[11px] text-muted-foreground md:hidden"><Period job={job} /></p>
-          <p className="text-brand mb-1.5 text-sm font-medium">{job.company}</p>
-          <h3 id={`experience-${job.id}`} className="text-xl leading-snug font-semibold tracking-tight sm:text-2xl">{job.role}</h3>
+          <p className="text-brand mb-1.5 font-mono text-xs"><DeductionText effect="redact">{job.company}</DeductionText></p>
+          <h3 id={`experience-${job.id}`} className="text-xl leading-snug font-semibold tracking-tight sm:text-2xl"><DeductionText>{job.role}</DeductionText></h3>
           <p className="mt-2 flex items-center gap-1.5 text-xs text-muted-foreground"><MapPin aria-hidden className="size-3.5 shrink-0" />{job.location}</p>
           <ul className="mt-6 space-y-3">
             {job.highlights.map(highlight => (
               <li key={highlight} className="flex gap-2.5 text-sm leading-relaxed text-muted-foreground">
                 <ArrowUpRight aria-hidden className="mt-1 size-3.5 shrink-0 text-primary/70" />
-                <span>{highlight}</span>
+                <span><EvidenceText>{highlight}</EvidenceText></span>
               </li>
             ))}
           </ul>

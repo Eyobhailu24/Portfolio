@@ -2,87 +2,63 @@ import { ArrowDown, ArrowUpRight, Download, MapPin } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { profile } from '@/lib/content';
 import { Button } from '@/components/ui/button';
+import { DeductionText } from '@/app/components/motion/DeductionText';
 
-const stack = ['React', 'Next.js', 'Node.js', 'Hono'];
-
-function DeveloperCard() {
+function PersonalFile() {
   return (
     <div className="hero-arrival hero-arrival-card relative min-w-0 lg:pl-4">
-      <div aria-hidden className="hero-grid absolute -inset-6 rounded-3xl opacity-50" />
-      <div className="hero-code-panel glass-panel relative overflow-hidden rounded-2xl">
-        <div className="flex items-center justify-between gap-3 border-b border-border px-5 py-4">
-          <div aria-hidden className="flex gap-1.5">
-            <span className="size-2 rounded-full bg-foreground/20" />
-            <span className="size-2 rounded-full bg-foreground/20" />
-            <span className="size-2 rounded-full bg-primary/70" />
-          </div>
-          <span className="font-mono text-[11px] text-muted-foreground">developer.ts</span>
-          <span aria-hidden className="font-mono text-[11px] text-primary">&lt;/&gt;</span>
+      <div className="hero-case">
+        <div className="case-topline">
+          <div><span className="block text-primary">Personal archive</span><span className="mt-2 block">Document EH—001 / Profile</span></div>
+          <svg className="case-seal" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+            <circle cx="40" cy="40" r="30" stroke="currentColor" strokeWidth=".6" />
+            <path d="M24 26h32v28H24zM19 40h42M40 19v42" stroke="currentColor" strokeWidth=".5" />
+            <text x="40" y="45" textAnchor="middle" fill="currentColor" fontFamily="Georgia,serif" fontSize="20">EH</text>
+          </svg>
         </div>
-        <div className="p-5 sm:p-7">
-          <p className="font-mono text-xs text-muted-foreground">{'// Ideas in. Real products out.'}</p>
-          <div className="mt-6 space-y-2 font-mono text-xs leading-7 sm:text-sm">
-            <p><span className="text-primary">const</span> developer = {'{'}</p>
-            <p className="pl-4">name: <span className="text-primary">&apos;Eyob Hailu&apos;</span>,</p>
-            <p className="pl-4">focus: <span className="text-primary">&apos;Full-stack engineering&apos;</span>,</p>
-            <p className="pl-4">craft: [</p>
-            <p className="pl-8 text-primary">&apos;Thoughtful interfaces&apos;,</p>
-            <p className="pl-8 text-primary">&apos;Reliable systems&apos;</p>
-            <p className="pl-4">],</p>
-            <p>{'}'};</p>
-          </div>
-          <div className="mt-7 flex flex-wrap gap-2 border-t border-border pt-5" aria-label="Primary technologies">
-            {stack.map(tech => <span key={tech} className="rounded-md bg-primary/8 px-2.5 py-1 font-mono text-[10px] text-primary sm:text-xs">{tech}</span>)}
-          </div>
-        </div>
-        <div className="flex items-center gap-2 border-t border-border bg-primary/5 px-5 py-3 font-mono text-[10px] text-muted-foreground sm:text-xs">
-          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-primary" />
-          From the first pixel to the final endpoint.
-        </div>
+        <p className="case-file-title">The developer dossier.</p>
+        <p className="case-caption mt-2">Ideas, systems & the person connecting them.</p>
+        <dl className="case-fields">
+          <div><dt>Subject</dt><dd className="font-medium">{profile.name}</dd></div>
+          <div><dt>Focus</dt><dd><DeductionText effect="redact">Full-stack engineering</DeductionText></dd></div>
+          <div><dt>Approach</dt><dd><DeductionText annotate>Thoughtful interfaces.</DeductionText><br />Reliable systems.</dd></div>
+          <div><dt>Toolkit</dt><dd className="font-mono text-primary">React / Next.js / Node.js / Hono</dd></div>
+        </dl>
+        <div className="case-footer"><span className="case-stamp">Built with intent</span><span className="case-signature">Eyob Hailu</span></div>
+        <div className="case-redactions" aria-hidden="true"><span /><span /><span /></div>
       </div>
-      <div className="relative mt-4 flex items-center justify-end gap-2 font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
-        <span aria-hidden className="h-px w-8 bg-primary/50" /> Design. Develop. Deliver.
-      </div>
+      <p className="hero-case-note">Fig. 01 — From the first pixel to the final endpoint.</p>
     </div>
   );
 }
 
 export function Hero() {
   return (
-    <section id="Home" aria-labelledby="hero-heading" className="relative overflow-hidden px-6">
-      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-14 pt-16 pb-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pt-24 lg:pb-20">
+    <section id="Home" aria-labelledby="hero-heading" className="hero-dossier relative overflow-hidden px-6">
+      <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-14 pt-12 pb-14 sm:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:pt-20 lg:pb-20">
         <div className="hero-arrival min-w-0">
-          <p className="text-brand mb-6 flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] uppercase">
-            <span aria-hidden className="h-px w-8 bg-primary" /> Hello, I&apos;m
-          </p>
-          <h1 id="hero-heading" tabIndex={-1} className="text-6xl leading-[0.95] font-semibold tracking-[-0.06em] outline-none sm:text-8xl lg:text-[6.5rem]">
-            Eyob{' '}<span className="text-brand block">Hailu<span className="text-foreground">.</span></span>
-          </h1>
-          <p className="mt-6 text-lg font-medium tracking-tight sm:text-xl">{profile.role}</p>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Thoughtful interfaces. Reliable systems. I turn ideas into fast, intuitive web apps that people enjoy using.
-          </p>
+          <p className="hero-eyebrow">Portfolio / A study in building things</p>
+          <h1 id="hero-heading" tabIndex={-1} className="hero-name outline-none"><span>Eyob</span><span className="surname">Hailu<span className="text-foreground">.</span></span></h1>
+          <p className="hero-role">{profile.role}</p>
+          <p className="hero-summary">I connect ideas, interfaces, and systems.<br />Then turn them into <DeductionText effect="redact" annotate>something that works.</DeductionText></p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild size="lg" className="rounded-full">
-              <a href="#projects">Explore my work <ArrowUpRight aria-hidden className="size-4" /></a>
-            </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full">
-              <a href={profile.resumeUrl} download>Resume <Download aria-hidden className="size-4" /></a>
-            </Button>
+            <Button asChild size="lg"><a href="#projects">Explore my work <ArrowUpRight aria-hidden className="size-4" /></a></Button>
+            <Button asChild variant="outline" size="lg"><a href={profile.resumeUrl} download>Resume <Download aria-hidden className="size-4" /></a></Button>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4">
-            <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><MapPin aria-hidden className="size-3.5" />{profile.location}</p>
+            <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground"><MapPin aria-hidden className="size-3.5 shrink-0" />{profile.location}</p>
             <div className="flex items-center gap-4 border-l border-border pl-5 xl:hidden">
               <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"><FaGithub className="size-4" /></a>
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"><FaLinkedin className="size-4" /></a>
             </div>
           </div>
         </div>
-        <DeveloperCard />
+        <PersonalFile />
       </div>
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 border-t border-border py-6 font-mono text-[10px] tracking-[0.15em] text-muted-foreground uppercase">
-        <span>Built with care. From front to back.</span>
-        <a href="#about" className="flex shrink-0 items-center gap-2 rounded-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Scroll to explore <ArrowDown aria-hidden className="size-3" /></a>
+      <div className="hero-bottomline mx-auto flex max-w-5xl items-center justify-between gap-4 py-5 font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase sm:text-[10px]">
+        <span>01 / The profile <span className="mx-3 hidden opacity-40 sm:inline">————————</span><span className="hidden sm:inline">More to uncover below</span></span>
+        <a href="#about" className="flex shrink-0 items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">Follow the thread <ArrowDown aria-hidden className="size-3" /></a>
       </div>
     </section>
   );

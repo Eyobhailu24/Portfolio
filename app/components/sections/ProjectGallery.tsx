@@ -8,6 +8,8 @@ import type { ProjectCategory } from '@/lib/projects';
 import type { ProjectCardData } from '@/lib/project-presentation';
 import { Reveal } from '@/app/components/motion/Reveal';
 import { Button } from '@/components/ui/button';
+import { DeductionText } from '@/app/components/motion/DeductionText';
+import { EvidenceText } from '@/app/components/motion/EvidenceText';
 
 const categories: ('All' | ProjectCategory)[] = ['All', 'Web & Platforms', 'AI & Research', 'Developer Tools', 'Mobile & Systems'];
 const icons = { 'Web & Platforms': Layers3, 'AI & Research': Cpu, 'Developer Tools': Braces, 'Mobile & Systems': Smartphone };
@@ -52,11 +54,12 @@ export function ProjectGallery({ projects }: { projects: ProjectCardData[] }) {
                   <span className="absolute top-3 left-3 rounded-full border border-border/50 bg-background/95 px-2.5 py-1 font-mono text-[9px] text-foreground">{project.status}</span>
                 </Link>
                 <div className="flex flex-1 flex-col p-5">
+                  <p className="project-file-number"><span>CASE / {String(project.id).padStart(3, '0')}</span><span aria-hidden>↗</span></p>
                   <p className="mb-2 font-mono text-[9px] tracking-[0.15em] text-primary uppercase">{project.category}</p>
                   <h3 id={`project-${project.slug}`} className="text-lg font-semibold tracking-tight">
-                    <Link href={`/projects/${project.slug}`} prefetch={false} className="rounded-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">{project.title}</Link>
+                    <Link href={`/projects/${project.slug}`} prefetch={false} className="rounded-sm transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"><DeductionText>{project.title}</DeductionText></Link>
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground"><EvidenceText>{project.description}</EvidenceText></p>
                   <div className="mt-5 flex flex-wrap gap-1.5" aria-label="Selected technologies">
                     {project.stack.slice(0, 4).map(tech => <span key={tech} className="rounded-md bg-control/45 px-2 py-1 font-mono text-[9px] text-muted-foreground">{tech}</span>)}
                     {project.stack.length > 4 && <span className="rounded-md px-1 py-1 font-mono text-[9px] text-muted-foreground">+{project.stack.length - 4}</span>}

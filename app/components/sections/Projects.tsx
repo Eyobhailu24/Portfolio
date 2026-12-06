@@ -17,7 +17,7 @@ export function Projects() {
       <div className="mx-auto mt-8 max-w-5xl text-center">
         <Button asChild variant="outline" size="lg" className="rounded-full">
           <Link href="/projects" prefetch={false}>
-            Browse complete project <ArrowUpRight aria-hidden className="size-4" />
+            Browse all case files <ArrowUpRight aria-hidden className="size-4" />
           </Link>
         </Button>
       </div>

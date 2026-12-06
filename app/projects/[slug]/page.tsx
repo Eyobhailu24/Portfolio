@@ -11,6 +11,8 @@ import { ScrollReveal } from '@/app/components/motion/ScrollReveal';
 import { Reveal } from '@/app/components/motion/Reveal';
 import { Button } from '@/components/ui/button';
 import { ProjectDemoAccess } from '@/app/components/sections/ProjectDemoAccess';
+import { DeductionText } from '@/app/components/motion/DeductionText';
+import { EvidenceText } from '@/app/components/motion/EvidenceText';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -31,7 +33,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <ScrollReveal />
       <a href="#case-study" className="skip-link">Skip to content</a>
       <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-7">
@@ -39,28 +41,28 @@ export default async function ProjectPage({ params }: Props) {
         <ThemeToggle />
       </header>
       <main id="case-study" tabIndex={-1} className="mx-auto max-w-5xl overflow-x-clip px-6 pt-12 pb-20 outline-none sm:pt-20">
-        <p className="mb-5 font-mono text-[11px] tracking-[0.2em] text-primary uppercase">{project.category} <span className="mx-2 text-muted-foreground">/</span> {project.status}</p>
-        <h1 className="max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-6xl">{project.title}<span className="text-primary">.</span></h1>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{project.description}</p>
+        <p className="project-dossier-header mb-5 font-mono text-[11px] tracking-[0.2em] text-primary uppercase">Case / {String(project.id).padStart(3, '0')} <span className="mx-2 text-muted-foreground">/</span>{project.category} <span className="mx-2 text-muted-foreground">/</span> {project.status}</p>
+        <h1 className="max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance sm:text-6xl"><DeductionText annotate>{project.title}</DeductionText><span className="text-primary">.</span></h1>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg"><EvidenceText>{project.description}</EvidenceText></p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild className="rounded-full"><a href={action.href} target="_blank" rel="noopener noreferrer">{action.label} <ArrowUpRight aria-hidden className="size-4" /></a></Button>
           {project.repoUrl && project.repoUrl !== action.href && <Button asChild variant="outline" className="rounded-full"><a href={project.repoUrl} target="_blank" rel="noopener noreferrer">View repository <GitFork aria-hidden className="size-4" /></a></Button>}
           {project.docsUrl && <Button asChild variant="outline" className="rounded-full"><a href={project.docsUrl} target="_blank" rel="noopener noreferrer">Documentation <ArrowUpRight aria-hidden className="size-4" /></a></Button>}
           {project.demoAccess && <Button asChild variant="outline" className="rounded-full"><a href="#demo-access">Try the dashboards <ArrowUpRight aria-hidden className="size-4" /></a></Button>}
         </div>
-        {project.img && <div className="glass-panel relative mt-12 aspect-video overflow-hidden rounded-2xl"><Image src={project.img} alt={`${project.title} website preview`} fill sizes="(min-width: 1024px) 976px, 92vw" className="object-cover" /></div>}
+        {project.img && <div className="glass-panel project-dossier-image relative mt-12 aspect-video overflow-hidden"><Image src={project.img} alt={`${project.title} website preview`} fill sizes="(min-width: 1024px) 976px, 92vw" className="object-cover" /></div>}
         {project.demoAccess && <ProjectDemoAccess access={project.demoAccess} />}
         <div className="mt-14 grid gap-10 border-t border-border/50 pt-10 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal from="left"><p className="mb-4 font-mono text-[10px] tracking-[0.2em] text-primary uppercase">The overview</p><h2 className="text-2xl font-semibold tracking-tight">What I built.</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{project.overview}</p></Reveal>
-          <Reveal from="right"><h2 className="mb-4 font-mono text-[10px] tracking-[0.2em] text-primary uppercase">Technology stack</h2><ul className="flex flex-wrap gap-2">{project.stack.map(tech => <li key={tech} className="rounded-lg border border-border/40 bg-surface px-3 py-2 font-mono text-[11px] text-muted-foreground">{tech}</li>)}</ul></Reveal>
+          <Reveal from="left"><p className="mb-4 font-mono text-[10px] tracking-[0.2em] text-primary uppercase">The overview</p><h2 className="text-2xl font-semibold tracking-tight"><DeductionText>What I built.</DeductionText></h2><p className="mt-4 text-sm leading-7 text-muted-foreground"><EvidenceText>{project.overview}</EvidenceText></p></Reveal>
+          <Reveal from="right"><h2 className="mb-4 font-mono text-[10px] tracking-[0.2em] text-primary uppercase">Technology stack</h2><ul className="flex flex-wrap gap-2">{project.stack.map(tech => <li key={tech} className="rounded-sm border border-border/40 bg-surface px-3 py-2 font-mono text-[11px] text-muted-foreground"><DeductionText>{tech}</DeductionText></li>)}</ul></Reveal>
         </div>
         <div className="mt-14 grid items-start gap-5 md:grid-cols-2">
           {project.sections.map((section, index) => (
             <Reveal key={section.title} from={index % 2 ? 'right' : 'left'} delay={index % 2 ? 0.06 : 0}>
               <section className="glass-panel rounded-2xl p-6 sm:p-7" aria-labelledby={`feature-${index}`}>
                 <p className="mb-5 font-mono text-[10px] text-primary">{String(index + 1).padStart(2, '0')} /</p>
-                <h2 id={`feature-${index}`} className="text-lg font-semibold tracking-tight">{section.title}</h2>
-                <ul className="mt-5 space-y-4">{section.items.map(item => <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted-foreground"><Check aria-hidden className="mt-1 size-3.5 shrink-0 text-primary/75" /><span>{item}</span></li>)}</ul>
+                <h2 id={`feature-${index}`} className="text-lg font-semibold tracking-tight"><DeductionText effect="redact">{section.title}</DeductionText></h2>
+                <ul className="mt-5 space-y-4">{section.items.map(item => <li key={item} className="flex gap-3 text-sm leading-relaxed text-muted-foreground"><Check aria-hidden className="mt-1 size-3.5 shrink-0 text-primary/75" /><span><EvidenceText>{item}</EvidenceText></span></li>)}</ul>
               </section>
             </Reveal>
           ))}

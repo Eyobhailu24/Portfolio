@@ -16,7 +16,7 @@ import { ScrollReveal } from './components/motion/ScrollReveal';
 
 export default function Page() {
   return (
-    <div className="relative isolate min-h-screen bg-background text-foreground">
+    <div className="portfolio-dossier relative isolate min-h-screen text-foreground">
       <PortfolioIntro />
       <div id="portfolio-content">
         <ScrollReveal />

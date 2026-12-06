@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./investigation.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -53,30 +54,30 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --surface: oklch(0.94 0.012 235 / 40%);
-    --control: oklch(0.925 0.014 235 / 75%);
-    --control-hover: oklch(0.895 0.024 235 / 85%);
-    --surface-shadow: 0 8px 28px -12px rgb(15 23 42 / 12%);
-    --hero-surface: oklch(0.94 0.013 235 / 50%);
-    --drawer-surface: oklch(0.985 0.007 235 / 78%);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.5 0.12 235);
-    --primary-foreground: oklch(0.99 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.95 0.035 235);
-    --accent-foreground: oklch(0.4 0.1 235);
+    --background: #e5e2d5;
+    --foreground: #172b38;
+    --card: #efecdf;
+    --card-foreground: #172b38;
+    --surface: #eeebde;
+    --control: #d9d8cb;
+    --control-hover: #cdcec1;
+    --surface-shadow: 0 12px 32px -22px rgb(27 40 40 / 28%);
+    --hero-surface: #eae7d9;
+    --drawer-surface: #eeebdf;
+    --popover: #f1eee3;
+    --popover-foreground: #172b38;
+    --primary: #254c5b;
+    --primary-foreground: #f5f0df;
+    --secondary: #dcdccf;
+    --secondary-foreground: #243d48;
+    --muted: #dcdccf;
+    --muted-foreground: #596866;
+    --accent: #d6dbce;
+    --accent-foreground: #254c5b;
     --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.5 0.12 235);
+    --border: #c7cabc;
+    --input: #b6c0b6;
+    --ring: #315b6b;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -94,30 +95,30 @@
 }
 
 .dark {
-    --background: oklch(0.12 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.17 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --surface: oklch(0.24 0.016 235 / 30%);
-    --control: oklch(0.32 0.018 235 / 75%);
-    --control-hover: oklch(0.38 0.025 235 / 85%);
-    --surface-shadow: 0 10px 30px -12px rgb(0 0 0 / 40%);
-    --hero-surface: oklch(0.26 0.02 235 / 45%);
-    --drawer-surface: oklch(0.20 0.018 235 / 74%);
-    --popover: oklch(0.17 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.746 0.16 232.66);
-    --primary-foreground: oklch(0.145 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.22 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.28 0.055 235);
-    --accent-foreground: oklch(0.83 0.12 232);
+    --background: #080f1d;
+    --foreground: #e5e2d4;
+    --card: #111e30;
+    --card-foreground: #e5e2d4;
+    --surface: #101c2c;
+    --control: #1c2b3d;
+    --control-hover: #293a4c;
+    --surface-shadow: 0 15px 45px -22px rgb(0 0 0 / 65%);
+    --hero-surface: #111e30;
+    --drawer-surface: #101c2c;
+    --popover: #132136;
+    --popover-foreground: #e5e2d4;
+    --primary: #c5bc98;
+    --primary-foreground: #101b29;
+    --secondary: #1b2a3a;
+    --secondary-foreground: #dedacc;
+    --muted: #1b2a3a;
+    --muted-foreground: #9faeae;
+    --accent: #243345;
+    --accent-foreground: #ddd2ab;
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 12%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.746 0.16 232.66);
+    --border: #2a3a48;
+    --input: #354858;
+    --ring: #c5bc98;
     --chart-1: oklch(0.87 0 0);
     --chart-2: oklch(0.556 0 0);
     --chart-3: oklch(0.439 0 0);
@@ -156,7 +157,7 @@
 
 @layer utilities {
   .text-brand {
-    @apply text-sky-700 dark:text-sky-400;
+    @apply text-primary;
   }
 }
 

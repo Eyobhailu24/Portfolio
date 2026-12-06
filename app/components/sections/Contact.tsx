@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/select';
 import { Reveal } from '@/app/components/motion/Reveal';
 import { SectionHeading } from '@/app/components/motion/SectionHeading';
+import { DeductionText } from '@/app/components/motion/DeductionText';
 
 const contactLinks = [
   { name: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
@@ -80,7 +81,7 @@ export function Contact() {
         <Reveal from="left">
           <Card className="glass-panel h-full py-8">
             <CardHeader>
-              <CardTitle className="text-brand text-lg">Get in Touch</CardTitle>
+              <CardTitle className="text-brand text-lg"><DeductionText effect="redact">Get in Touch</DeductionText></CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-4">
               {contactLinks.map(({ name, value, href, icon: Icon }) => (
@@ -91,7 +92,7 @@ export function Contact() {
                   rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
                   className="flex items-center gap-3 text-sm text-foreground/90 transition-colors hover:text-foreground"
                 >
-                  <span className="text-brand flex size-9 shrink-0 items-center justify-center rounded-lg bg-sky-400/10">
+                  <span className="text-brand flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
                     <Icon className="size-4" />
                   </span>
                   <span>
@@ -116,7 +117,7 @@ export function Contact() {
         <Reveal from="right" delay={0.1}>
           <Card className="glass-panel h-full py-8">
             <CardHeader>
-              <CardTitle className="text-brand text-lg">Send a Message</CardTitle>
+              <CardTitle className="text-brand text-lg"><DeductionText effect="redact">Send a Message</DeductionText></CardTitle>
             </CardHeader>
             <CardContent>
               <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">

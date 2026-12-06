@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
+import { DeductionText } from './DeductionText';
 
 type Props = { label: string; items: { name: string; icon: ReactNode }[]; duration?: number };
 
@@ -52,7 +53,7 @@ export function TechnologyList({ label, items, duration = 65 }: Props) {
       }} className="tech-viewport rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
         <div className="tech-track">
           {[0, 1].map(copy => <ul key={copy} className="tech-group" aria-hidden={copy === 1 ? true : undefined}>
-            {items.map(({ name, icon }) => <li key={name} className="tech-item"><span aria-hidden className="text-primary [&>svg]:size-5 [&>img]:size-5">{icon}</span><span className="text-sm font-medium">{name}</span></li>)}
+            {items.map(({ name, icon }) => <li key={name} className="tech-item"><span aria-hidden className="text-primary [&>svg]:size-5 [&>img]:size-5">{icon}</span><span className="text-sm font-medium">{copy === 0 ? <DeductionText>{name}</DeductionText> : name}</span></li>)}
           </ul>)}
         </div>
       </div>

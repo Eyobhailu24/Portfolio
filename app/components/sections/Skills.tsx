@@ -11,6 +11,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Reveal } from '@/app/components/motion/Reveal';
 import { SectionHeading } from '@/app/components/motion/SectionHeading';
 import { staggerDelay } from '@/lib/utils';
+import { DeductionText } from '@/app/components/motion/DeductionText';
+import { EvidenceText } from '@/app/components/motion/EvidenceText';
 
 const icons = [Code2, Server, Smartphone, LayoutGrid, Database, Radio];
 
@@ -30,13 +32,13 @@ export function Skills() {
             <Reveal key={service.title} from={index % 3 === 0 ? 'left' : index % 3 === 2 ? 'right' : 'up'} delay={staggerDelay(index % 3)}>
               <Card className="glass-panel h-full py-6 transition-transform duration-300 motion-safe:hover:-translate-y-1">
                 <CardContent className="flex flex-col gap-4">
-                  <span className="text-brand flex size-10 items-center justify-center rounded-lg bg-sky-400/10">
+                  <span className="text-brand flex size-10 items-center justify-center rounded-lg bg-primary/10">
                     <Icon className="size-5" />
                   </span>
                   <div>
-                    <h3 className="font-semibold">{service.title}</h3>
+                    <h3 className="font-semibold"><DeductionText>{service.title}</DeductionText></h3>
                     <p className="mt-1.5 text-sm text-muted-foreground">
-                      {service.description}
+                      <EvidenceText>{service.description}</EvidenceText>
                     </p>
                   </div>
                 </CardContent>

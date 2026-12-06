@@ -152,7 +152,7 @@ export function PortfolioChat() {
           className="flex h-[min(36rem,calc(100dvh-7rem))] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-2xl bg-card/95 text-card-foreground shadow-2xl shadow-black/20 backdrop-blur-xl"
         >
           <header className="flex items-center gap-3 bg-accent/40 px-4 py-4">
-            <span className="text-brand flex size-10 shrink-0 items-center justify-center rounded-xl bg-sky-400/10">
+            <span className="text-brand flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
               <Sparkles aria-hidden className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
@@ -374,7 +374,7 @@ export function PortfolioChat() {
         aria-controls="portfolio-chat"
         aria-label={open ? 'Close chat' : 'Ask about Eyob'}
         onClick={() => (open ? close() : setOpen(true))}
-        className="h-12 gap-2.5 rounded-full px-5 shadow-lg shadow-sky-950/20"
+        className="chat-dossier-trigger h-12 gap-2.5 px-5"
       >
         {open ? (
           <X aria-hidden className="size-5" />

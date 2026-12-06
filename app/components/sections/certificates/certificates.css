@@ -1,16 +1,16 @@
 .certificate-collection {
-  --board-room: #e5ecef;
-  --board-face: #c0cecd;
-  --board-rail: #70868b;
-  --board-ink: #344e57;
-  --board-string: #287e9d;
+  --board-room: #dedfd1;
+  --board-face: #c5c9b9;
+  --board-rail: #7b877b;
+  --board-ink: #344b4b;
+  --board-string: #8d5146;
 }
 .dark .certificate-collection {
-  --board-room: #0b1217;
-  --board-face: #1a2a2e;
-  --board-rail: #384a51;
-  --board-ink: #b1c4cd;
-  --board-string: #6eb5ca;
+  --board-room: #0b1424;
+  --board-face: #152738;
+  --board-rail: #334552;
+  --board-ink: #c2c0a7;
+  --board-string: #b18470;
 }
 .certificate-collection :is(button, a, input):focus-visible,
 .certificate-modal :is(button, a):focus-visible {
@@ -36,11 +36,11 @@
 .certificate-grid-image { background: radial-gradient(ellipse at 50% 120%, color-mix(in oklab, var(--primary) 12%, transparent), transparent 80%), var(--surface); }
 .certificate-grid-card { transition: box-shadow 200ms ease; }
 .certificate-grid-card:hover { box-shadow: inset 0 1px 0 color-mix(in oklab, var(--primary) 22%, transparent), var(--surface-shadow); }
-.certificate-board-loading { display: grid; height: 740px; place-items: center; border-radius: 24px; background: var(--surface); font-size: 13px; color: var(--muted-foreground); }
+.certificate-board-loading { display: grid; height: 740px; place-items: center; border-radius: 3px; background: var(--surface); font-size: 13px; color: var(--muted-foreground); }
 
 /* The scene is CSS/SVG, with no video, canvas, animated noise, or render loop. */
 .certificate-scene {
-  position: relative; isolation: isolate; overflow: hidden; border: 1px solid color-mix(in oklab, var(--primary) 13%, var(--border)); border-radius: 24px;
+  position: relative; isolation: isolate; overflow: hidden; border: 1px solid color-mix(in oklab, var(--primary) 13%, var(--border)); border-radius: 3px;
   padding: 0 20px; background: radial-gradient(ellipse at 50% 0%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 62%), var(--board-room);
   box-shadow: 0 20px 65px -40px rgb(0 0 0 / 35%), inset 0 1px 0 rgb(255 255 255 / 8%);
 }
@@ -117,7 +117,7 @@
   .certificate-toolbar > div:last-child { width: 100%; justify-content: space-between; }
   .certificate-search { width: min(220px, 53%); }
   .certificate-view-switch button { min-height: 40px; padding: 8px 10px; gap: 6px; font-size: 11px; }
-  .certificate-scene { padding: 0 10px; border-radius: 18px; }
+  .certificate-scene { padding: 0 10px; border-radius: 3px; }
   .certificate-scene-heading { height: 42px; font-size: 7px; letter-spacing: 0.09em; }
   .certificate-scene-heading > span:last-child { display: none; }
   .certificate-lamp { left: 72%; transform: translateX(-50%) scale(0.8); transform-origin: top center; }

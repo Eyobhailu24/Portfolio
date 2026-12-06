@@ -26,14 +26,16 @@ export function ScrollReveal() {
           observer?.unobserve(element);
           revealed.add(element);
           if (element.contains(document.activeElement) || document.hidden) return;
-          const start = element.dataset.reveal === 'left' ? 'translateX(-18px)'
-            : element.dataset.reveal === 'right' ? 'translateX(18px)'
-            : element.dataset.reveal === 'none' ? 'none' : 'translateY(18px)';
+          const start = element.dataset.reveal === 'left' ? 'translate(-12px, 10px) rotate(-0.45deg)'
+            : element.dataset.reveal === 'right' ? 'translate(12px, 10px) rotate(0.45deg)'
+            : element.dataset.reveal === 'none' ? 'none' : 'translateY(16px)';
 
           const animation = element.animate(
-            [{ opacity: 0, transform: start }, { opacity: 1, transform: 'none' }],
+            element.dataset.reveal === 'none'
+              ? [{ opacity: 0 }, { opacity: 1 }]
+              : [{ opacity: 0, transform: start }, { opacity: 1, transform: 'none' }],
             {
-              duration: 480,
+              duration: 620,
               delay: Number(element.dataset.revealDelay) || 0,
               easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
               fill: 'backwards',

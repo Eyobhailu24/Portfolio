@@ -3,6 +3,8 @@ import './globals.css';
 import { ThemeProvider } from './provider';
 import { Toaster } from 'react-hot-toast';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { InvestigationBackdrop } from './components/layout/InvestigationBackdrop';
+import { DossierMotion } from './components/motion/DossierMotion';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -36,6 +38,8 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           <TooltipProvider>
+            <InvestigationBackdrop />
+            <DossierMotion />
             <Toaster position="top-center" />
             {children}
           </TooltipProvider>
