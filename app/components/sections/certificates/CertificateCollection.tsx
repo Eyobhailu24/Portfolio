@@ -1,34 +1,28 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { ArrowUpRight, Award, LayoutGrid, Network, Search, X } from 'lucide-react';
 import { certificates, certificateImage, certificatePdfUrl, type Certificate } from '@/lib/certificates';
 import { DeductionText } from '@/app/components/motion/DeductionText';
 
-const CertificateBoard = dynamic(() => import('./CertificateBoard'), {
-  loading: () => <div className="certificate-board-loading" role="status">Setting the scene…</div>,
-});
-const CertificateViewer = dynamic(() => import('./CertificateViewer'));
+function BoardLoading() {
+  return <div className="certificate-board-loading" role="status">Setting the scene…</div>;
+}
 
-const subscribeToDesktop = (callback: () => void) => {
-  const query = window.matchMedia('(min-width: 768px)');
-  query.addEventListener('change', callback);
-  return () => query.removeEventListener('change', callback);
-};
-const desktopSnapshot = () => window.matchMedia('(min-width: 768px)').matches;
+const CertificateBoard = dynamic(() => import('./CertificateBoard'), { loading: BoardLoading });
+const CertificateViewer = dynamic(() => import('./CertificateViewer'));
 
 export function CertificateCollection() {
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
-  const [mode, setMode] = useState<'auto' | 'board' | 'grid'>('auto');
+  const [mode, setMode] = useState<'board' | 'grid'>('board');
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState<Certificate | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLElement | null>(null);
-  const desktop = useSyncExternalStore(subscribeToDesktop, desktopSnapshot, () => false);
-  const board = mode === 'board' || (mode === 'auto' && desktop);
+  const board = mode === 'board';
   const needle = query.trim().toLocaleLowerCase();
   const filtered = certificates.filter(item => (category === 'All' || item.category === category)
     && `${item.title} ${item.issuer} ${item.topic} ${item.kind} ${item.date}`.toLocaleLowerCase().includes(needle));
@@ -36,7 +30,10 @@ export function CertificateCollection() {
   useEffect(() => {
     const element = container.current;
     if (!element) return;
-    if (!('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) {
+      const frame = requestAnimationFrame(() => setReady(true));
+      return () => cancelAnimationFrame(frame);
+    }
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         setReady(true);
@@ -90,7 +87,7 @@ export function CertificateCollection() {
             <p className="mt-2 text-sm text-muted-foreground">Try a title, issuer, or a different category.</p>
             <button type="button" className="mt-5 rounded-full bg-control px-5 py-3 text-sm" onClick={() => { setQuery(''); setCategory('All'); }}>Show all certificates</button>
           </div>
-        ) : board && ready ? <CertificateBoard certificates={filtered} onOpen={open} /> : (
+        ) : board ? (ready ? <CertificateBoard certificates={filtered} onOpen={open} /> : <BoardLoading />) : (
           <div className="certificate-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((item, index) => (
               <article key={item.id} className="certificate-grid-card glass-panel group flex min-w-0 flex-col overflow-hidden">
@@ -112,6 +109,11 @@ export function CertificateCollection() {
           </div>
         )}
       </div>
+      <noscript>
+        <ul className="space-y-3">
+          {certificates.map(item => <li key={item.id}><a className="text-primary underline" href={certificatePdfUrl(item)}>{item.title}</a></li>)}
+        </ul>
+      </noscript>
       <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">Original documents, a closer look, and a few connections along the way.</p>
       {selected && <CertificateViewer key={selected.id} certificate={selected} onClose={close} />}
     </div>
