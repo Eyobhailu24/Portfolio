@@ -129,11 +129,6 @@ footer { border-top: 1px solid var(--archive-rule); background: color-mix(in okl
 .project-dossier-image img { padding: 10px; }
 .project-index-card { position: relative; }
 .project-index-card::before { content: 'CASE FILE'; display: block; margin-bottom: 18px; font-family: var(--font-mono), monospace; font-size: 9px; letter-spacing: .2em; color: var(--archive-mark); }
-.portfolio-splash { background: var(--background); }
-.splash-emblem { width: min(50vw, 30svh, 16rem); }
-.splash-grid { background-size: 80px 80px; opacity: .2; }
-.splash-monogram { font-family: Georgia, serif; font-style: italic; }
-.splash-file-label { color: var(--archive-mark); font-family: var(--font-mono), monospace; font-size: 9px; letter-spacing: .25em; text-transform: uppercase; }
 .chat-dossier-trigger { border: 1px solid var(--archive-rule); box-shadow: 2px 4px 18px rgb(0 0 0 / 15%); }
 
 @media (min-width: 1024px) { .hero-case { margin-left: 10px; } }

@@ -1,0 +1,128 @@
+/* One 5.2-second timeline; all artwork is local SVG, text, and archive materials. */
+.portfolio-splash {
+  display: none; position: fixed; inset: 0; z-index: 200; min-height: 100svh;
+  overflow: hidden; isolation: isolate; background: var(--background); color: var(--foreground);
+}
+html[data-intro='running'] .portfolio-splash { display: grid; animation: intro-curtain var(--intro-duration) linear both; }
+html[data-intro='running'] .technology-strip[data-running][data-paused] .tech-track { animation-play-state: paused; }
+.intro-atmosphere { position: absolute; inset: 0; pointer-events: none; }
+.intro-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 15%, rgb(25 38 38 / 10%) 100%); }
+.dark .intro-vignette { background: radial-gradient(ellipse at 50% 45%, rgb(31 49 67 / 22%), rgb(0 0 0 / 36%) 100%); }
+.intro-light { position: absolute; top: -25%; left: -60%; width: 65%; height: 150%; background: linear-gradient(105deg, transparent, color-mix(in oklab, var(--primary) 7%, transparent), transparent); transform: rotate(-12deg); }
+.intro-registration { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--primary); stroke-width: .6; opacity: .17; }
+.intro-topline, .intro-bottomline { position: absolute; z-index: 2; inset-inline: clamp(24px, 4vw, 64px); display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.intro-topline { top: max(30px, env(safe-area-inset-top)); font-family: var(--font-geist-mono), monospace; font-size: 9px; letter-spacing: .16em; color: var(--muted-foreground); }
+.intro-topline > span:last-child { opacity: .6; }
+.intro-bottomline { bottom: max(24px, env(safe-area-inset-bottom)); }
+.intro-small-label { font-family: var(--font-geist-mono), monospace; font-size: 9px; line-height: 1.7; letter-spacing: .23em; color: var(--muted-foreground); text-transform: uppercase; }
+.intro-stage { position: absolute; inset: 100px 24px; display: grid; place-items: center; pointer-events: none; }
+.intro-phase { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; width: 100%; opacity: 0; visibility: hidden; text-align: center; will-change: transform, opacity; }
+.intro-emblem { width: min(64vw, 43svh, 300px); overflow: visible; color: var(--primary); }
+.intro-mark-guides { stroke: currentColor; stroke-width: .55; opacity: .25; transform-origin: center; }
+.intro-mark-trace, .intro-mark-baseline { stroke: currentColor; stroke-width: .8; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro-mark-trace { opacity: .55; }
+.intro-mark-baseline { stroke: var(--archive-mark); stroke-width: 2; }
+.intro-mark-glyph { stroke: currentColor; stroke-width: .7; stroke-dasharray: 1; stroke-dashoffset: 1; fill: currentColor; fill-opacity: 0; }
+.intro-mark-label { margin-top: 6px; }
+.intro-phase-craft { max-width: 660px; }
+.intro-craft-diagram { display: block; width: 100%; height: auto; overflow: visible; stroke: var(--primary); stroke-width: 1.2; }
+.intro-craft-thread { stroke: var(--archive-mark); stroke-width: .8; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: .7; }
+.intro-craft-node { fill: var(--background); transform-box: fill-box; transform-origin: center; }
+.intro-craft-node > path:not(:first-child) { fill: none; }
+.intro-craft-words { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; font-size: clamp(18px, 3.5vw, 30px); font-weight: 550; letter-spacing: -.04em; }
+.intro-craft-words > span { display: block; }
+.intro-craft-label { margin-top: 42px; }
+.intro-bridge-rule { grid-area: 1 / 1; width: min(80vw, 580px); height: 1px; background: var(--primary); opacity: 0; transform: scaleX(0); transform-origin: center; }
+.intro-signature-reference { margin-bottom: 35px; color: var(--archive-mark); }
+.intro-signature-frame { position: relative; max-width: 100%; padding: 12px 22px; }
+.intro-signature-frame::before, .intro-signature-frame::after { content: ''; position: absolute; width: 10px; height: 10px; border-color: var(--primary); opacity: .4; }
+.intro-signature-frame::before { top: 0; left: 0; border-top: 1px solid; border-left: 1px solid; }
+.intro-signature-frame::after { bottom: 0; right: 0; border-bottom: 1px solid; border-right: 1px solid; }
+.intro-wordmark { display: inline-block; position: relative; max-width: 100%; font-size: clamp(34px, 8vw, 96px); line-height: 1.15; font-weight: 650; letter-spacing: -.065em; text-transform: uppercase; white-space: nowrap; }
+.intro-wordmark::after { content: ''; position: absolute; inset: 7% -2px 4%; background: var(--archive-ink); transform: scaleX(0); transform-origin: right; clip-path: polygon(0 2%, 49% 0, 100% 3%, 99.5% 97%, 48% 100%, 0 96%); }
+.intro-wordmark-cipher { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.dark .intro-wordmark[data-decoding='true'] .intro-wordmark-source { opacity: 0; }
+.dark .intro-wordmark[data-decoding='true'] .intro-wordmark-cipher { display: block; }
+.intro-signature-role { margin-top: 25px; padding-inline: 8px; font-family: var(--font-geist-mono), monospace; font-size: clamp(9px, 1.2vw, 11px); line-height: 1.8; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+.intro-signature-rule { width: min(65vw, 360px); height: 12px; margin-top: 29px; stroke: var(--archive-mark); stroke-width: 1; }
+.intro-signature-rule > path:first-child { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.intro-signature-caption { margin-top: 20px; font-size: 8px; letter-spacing: .19em; }
+.intro-chapters { display: flex; align-items: center; gap: 12px; font-family: var(--font-geist-mono), monospace; font-size: 9px; letter-spacing: .1em; color: var(--muted-foreground); }
+.intro-chapters > span { opacity: .35; transition: opacity 240ms ease, color 240ms ease; }
+.intro-chapters > i { display: block; width: 22px; height: 1px; background: var(--archive-rule); }
+html[data-intro-phase='mark'] .intro-chapter-mark,
+html[data-intro-phase='craft'] .intro-chapter-craft,
+html:is([data-intro-phase='signature'], [data-intro-phase='exit']) .intro-chapter-signature { opacity: 1; color: var(--primary); }
+.intro-skip { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; border: 1px solid var(--archive-rule); padding: 10px 15px; background: color-mix(in oklab, var(--surface) 55%, transparent); color: var(--muted-foreground); font-family: var(--font-geist-mono), monospace; font-size: 10px; transition: background 200ms ease, color 200ms ease; cursor: pointer; }
+.intro-skip:hover { color: var(--primary); background: var(--control); }
+.intro-skip:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
+
+html[data-intro='running'] .intro-light { animation: intro-light-pass var(--intro-duration) ease-in-out both; }
+html[data-intro='running'] .intro-registration { animation: intro-field-arrive 1100ms ease-out both; }
+html[data-intro='running'] .intro-phase-mark { animation: intro-mark-phase var(--intro-mark-duration) linear both; }
+html[data-intro='running'] .intro-mark-guides { animation: intro-guides-converge 900ms cubic-bezier(.22,1,.36,1) both; }
+html[data-intro='running'] .intro-mark-trace { animation: intro-draw 680ms 80ms ease both; }
+html[data-intro='running'] .intro-mark-glyph { animation: intro-draw 560ms 180ms ease both, intro-fill 360ms 480ms ease both; }
+html[data-intro='running'] .intro-mark-baseline { animation: intro-draw 400ms 650ms ease both; }
+html[data-intro='running'] .intro-mark-label { animation: intro-detail-arrive 400ms 600ms ease both; }
+html[data-intro='running'] .intro-phase-craft { animation: intro-craft-phase var(--intro-craft-duration) var(--intro-craft-delay) linear both; }
+html[data-intro='running'] .intro-craft-thread { animation: intro-draw 700ms calc(var(--intro-craft-delay) + 80ms) cubic-bezier(.22,1,.36,1) both; }
+html[data-intro='running'] .intro-craft-node { animation: intro-node-arrive 500ms calc(var(--intro-craft-delay) + 100ms) cubic-bezier(.22,1,.36,1) both; }
+html[data-intro='running'] .intro-craft-node-two { animation-delay: calc(var(--intro-craft-delay) + 230ms); }
+html[data-intro='running'] .intro-craft-node-three { animation-delay: calc(var(--intro-craft-delay) + 360ms); }
+html[data-intro='running'] .intro-craft-words > span { animation: intro-word-uncover 500ms calc(var(--intro-craft-delay) + 180ms) cubic-bezier(.22,1,.36,1) both; }
+html[data-intro='running'] .intro-craft-words > span:nth-child(2) { animation-delay: calc(var(--intro-craft-delay) + 310ms); }
+html[data-intro='running'] .intro-craft-words > span:nth-child(3) { animation-delay: calc(var(--intro-craft-delay) + 440ms); }
+html[data-intro='running'] .intro-craft-label { animation: intro-detail-arrive 350ms calc(var(--intro-craft-delay) + 540ms) ease both; }
+html[data-intro='running'] .intro-bridge-rule { animation: intro-bridge 650ms calc(var(--intro-signature-delay) - 250ms) cubic-bezier(.76,0,.24,1) both; }
+html[data-intro='running'] .intro-phase-signature { animation: intro-signature-phase var(--intro-signature-duration) var(--intro-signature-delay) linear both; }
+html[data-intro='running'] .intro-signature-reference { animation: intro-detail-arrive 450ms calc(var(--intro-signature-delay) + 100ms) ease both; }
+html[data-intro='running'] .intro-wordmark { animation: intro-name-arrive 750ms var(--intro-signature-delay) cubic-bezier(.22,1,.36,1) both; }
+html[data-intro='running'] .intro-wordmark::after { animation: intro-name-unseal 700ms var(--intro-signature-delay) cubic-bezier(.76,0,.24,1) both; }
+.dark .intro-wordmark::after { display: none; }
+html[data-intro='running'] .intro-signature-role { animation: intro-detail-arrive 450ms calc(var(--intro-signature-delay) + 480ms) ease both; }
+html[data-intro='running'] .intro-signature-rule > path:first-child { animation: intro-draw 500ms calc(var(--intro-signature-delay) + 650ms) ease both; }
+html[data-intro='running'] .intro-signature-caption { animation: intro-detail-arrive 450ms calc(var(--intro-signature-delay) + 850ms) ease both; }
+
+@keyframes intro-curtain { 0%, 92.307% { opacity: 1; visibility: visible; transform: scale(1); } 100% { opacity: 0; visibility: hidden; transform: scale(1.025); } }
+@keyframes intro-light-pass { from { transform: translateX(0) rotate(-12deg); } to { transform: translateX(280%) rotate(-12deg); } }
+@keyframes intro-field-arrive { from { opacity: 0; transform: scale(1.08); } to { opacity: .17; transform: scale(1); } }
+@keyframes intro-mark-phase { 0% { opacity: 0; visibility: visible; transform: scale(.93); } 18%, 76% { opacity: 1; visibility: visible; transform: scale(1); } 100% { opacity: 0; visibility: hidden; transform: scale(.85); } }
+@keyframes intro-guides-converge { from { transform: scale(1.22) rotate(-12deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: .25; } }
+@keyframes intro-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes intro-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes intro-detail-arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes intro-craft-phase { 0% { opacity: 0; visibility: visible; transform: translateY(8px); } 18%, 74% { opacity: 1; visibility: visible; transform: translateY(0); } 100% { opacity: 0; visibility: hidden; transform: scaleY(.8) translateY(-8px); } }
+@keyframes intro-node-arrive { from { opacity: 0; transform: scale(.65) rotate(-25deg); } to { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes intro-word-uncover { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateY(5px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: translateY(0); } }
+@keyframes intro-bridge { 0% { opacity: 0; transform: scaleX(.2); } 35%, 60% { opacity: .65; transform: scaleX(1); } 100% { opacity: 0; transform: scaleX(.6); } }
+@keyframes intro-signature-phase { 0% { opacity: 0; visibility: visible; } 14%, 100% { opacity: 1; visibility: visible; } }
+@keyframes intro-name-arrive { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes intro-name-unseal { 0%, 12% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+
+@media (max-width: 600px) {
+  .intro-topline { font-size: 8px; letter-spacing: .1em; }
+  .intro-topline > span:last-child { display: none; }
+  .intro-stage { inset-inline: 18px; }
+  .intro-registration { opacity: .1; }
+  .intro-craft-label { margin-top: 30px; font-size: 8px; }
+  .intro-craft-words { font-size: clamp(16px, 4.7vw, 23px); }
+  .intro-signature-frame { padding-inline: 12px; }
+  .intro-signature-reference { font-size: 8px; margin-bottom: 24px; }
+  .intro-signature-role { letter-spacing: .12em; }
+  .intro-signature-caption { max-width: 240px; }
+  .intro-chapters { gap: 8px; }
+  .intro-chapters > i { width: 14px; }
+}
+@media (max-height: 500px) {
+  .intro-stage { inset-block: 60px; }
+  .intro-emblem { width: min(30vw, 44svh); }
+  .intro-phase-craft { max-width: min(660px, 125svh); }
+  .intro-craft-label { margin-top: 14px; }
+  .intro-signature-reference { margin-bottom: 8px; }
+  .intro-wordmark { font-size: clamp(30px, 9svh, 55px); }
+  .intro-signature-role, .intro-signature-rule, .intro-signature-caption { margin-top: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-intro='running'] .portfolio-splash, .intro-replay { display: none; }
+}

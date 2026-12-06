@@ -2,6 +2,7 @@ import { Mail, Phone } from 'lucide-react';
 // lucide-react no longer ships brand/logo glyphs, so GitHub/LinkedIn come from react-icons.
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { navItems, profile } from '@/lib/content';
+import { ReplayIntro } from '@/app/components/motion/ReplayIntro';
 
 const socialLinks = [
   { name: 'Email', href: `mailto:${profile.email}`, icon: Mail },
@@ -42,6 +43,7 @@ export function Footer() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ReplayIntro />
           {socialLinks.map(({ name, href, icon: Icon }) => (
             <a
               key={name}
