@@ -211,7 +211,7 @@ export default function CertificateBoard({ certificates, onOpen }: {
             return (
               <div key={item.id} className="certificate-paper-position" ref={element => { if (element) cards.current.set(item.id, element); else cards.current.delete(item.id); }}
                 style={{ width: layout.width, height: layout.height, transform: paperTransform(item.id, positions[item.id]) }}>
-                <button type="button" className="certificate-paper" data-certificate-id={item.id} data-family={item.family} data-related={activeFamily === item.family}
+                <button type="button" className="certificate-paper" data-certificate-id={item.id} data-certificate-angle={layout.angle} data-family={item.family} data-related={activeFamily === item.family}
                   data-reveal="up" data-reveal-delay={Math.min(index * 22, 140)}
                   onPointerEnter={event => { if (event.pointerType === 'mouse' && !drag.current) setActiveFamily(item.family); }} onPointerLeave={() => { if (!drag.current) setActiveFamily(null); }}
                   onFocus={() => { setActiveFamily(item.family); revealFocusedCard(item.id); }} onBlur={() => setActiveFamily(null)}

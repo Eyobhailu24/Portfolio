@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { ArrowUpRight, Award, LayoutGrid, Network, Search, X } from 'lucide-react';
@@ -12,14 +12,15 @@ function BoardLoading() {
 }
 
 const CertificateBoard = dynamic(() => import('./CertificateBoard'), { loading: BoardLoading });
-const CertificateViewer = dynamic(() => import('./CertificateViewer'));
+const loadViewer = () => import('./CertificateViewer');
+const CertificateViewer = dynamic(loadViewer);
 
 export function CertificateCollection() {
   const [category, setCategory] = useState('All');
   const [query, setQuery] = useState('');
   const [mode, setMode] = useState<'board' | 'grid'>('board');
   const [ready, setReady] = useState(false);
-  const [selected, setSelected] = useState<Certificate | null>(null);
+  const [selected, setSelected] = useState<{ certificate: Certificate; source: HTMLElement } | null>(null);
   const container = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLElement | null>(null);
   const board = mode === 'board';
@@ -31,12 +32,13 @@ export function CertificateCollection() {
     const element = container.current;
     if (!element) return;
     if (!('IntersectionObserver' in window)) {
-      const frame = requestAnimationFrame(() => setReady(true));
+      const frame = requestAnimationFrame(() => { setReady(true); void loadViewer().catch(() => {}); });
       return () => cancelAnimationFrame(frame);
     }
     const observer = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) {
         setReady(true);
+        void loadViewer().catch(() => {});
         observer.disconnect();
       }
     }, { rootMargin: '250px' });
@@ -46,13 +48,16 @@ export function CertificateCollection() {
 
   function open(item: Certificate, element: HTMLElement) {
     launcher.current = element;
-    setSelected(item);
+    setSelected({ certificate: item, source: element });
   }
 
-  function close() {
+  const close = useCallback(() => {
     setSelected(null);
-    requestAnimationFrame(() => launcher.current?.focus({ preventScroll: true }));
-  }
+    requestAnimationFrame(() => {
+      const target = launcher.current?.isConnected ? launcher.current : container.current?.querySelector<HTMLElement>('[aria-label="Board view"]');
+      target?.focus({ preventScroll: true });
+    });
+  }, []);
 
   return (
     <div ref={container} className="certificate-collection mx-auto max-w-6xl">
@@ -115,7 +120,7 @@ export function CertificateCollection() {
         </ul>
       </noscript>
       <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">Original documents, a closer look, and a few connections along the way.</p>
-      {selected && <CertificateViewer key={selected.id} certificate={selected} onClose={close} />}
+      {selected && <CertificateViewer key={selected.certificate.id} certificate={selected.certificate} source={selected.source} onClose={close} />}
     </div>
   );
 }
